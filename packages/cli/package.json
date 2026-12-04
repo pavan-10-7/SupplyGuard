@@ -1,0 +1,7 @@
+{
+  "name": "@supplyguard/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "supplyguard": "bin/supplyguard.js" },
+  "dependencies": { "@supplyguard/core": "*" }
+}

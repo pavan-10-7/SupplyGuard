@@ -1,0 +1,1 @@
+export function scoreFindings({ dependencies, vulnerabilities, usage }) { return []; }

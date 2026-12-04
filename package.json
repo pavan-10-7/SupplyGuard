@@ -1,0 +1,11 @@
+{
+  "name": "supplyguard",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "scan": "node packages/cli/bin/supplyguard.js scan",
+    "test": "npm test --workspaces --if-present"
+  }
+}

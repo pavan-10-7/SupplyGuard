@@ -1,0 +1,1 @@
+export async function parseLockfile(projectPath) { return { project: {}, dependencies: [] }; }

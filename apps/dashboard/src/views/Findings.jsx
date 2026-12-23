@@ -9,18 +9,18 @@ const signed = (value) => (value > 0 ? `+${value}` : String(value));
 
 function Finding({ finding }) {
   return (
-    <li className="py-3">
+    <li className="py-3 wrap-anywhere">
       <details>
         <summary className="flex cursor-pointer flex-wrap items-center gap-3">
           <span className="w-9 text-right text-lg font-semibold tabular-nums">{finding.riskScore}</span>
           <RiskBadge level={finding.riskLevel} />
           <span className="font-medium">{finding.packageName}@{finding.installedVersion}</span>
-          <span className="min-w-0 flex-1 text-sm text-slate-700">{finding.title}</span>
+          <span className="min-w-48 flex-1 text-sm text-slate-700">{finding.title}</span>
           <span className="text-xs text-slate-600">
             Source severity <SeverityBadge severity={finding.severity} />
           </span>
         </summary>
-        <div className="mt-2 ml-12 text-sm">
+        <div className="mt-2 text-sm sm:ml-12">
           <p className="text-slate-600">{finding.vulnerabilityId} in {finding.dependencyId}</p>
           <table className="mt-2">
             <tbody>

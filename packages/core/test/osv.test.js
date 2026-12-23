@@ -100,7 +100,7 @@ const batchFailures = [
   ["missing results", () => jsonResponse({ nope: true }), /unexpected response/],
   ["wrong result count", () => jsonResponse({ results: [] }), /unexpected response/],
   ["malformed vulns", () => jsonResponse({ results: [{ vulns: [{}] }] }), /unexpected response/],
-  ["network error", () => { throw new TypeError("fetch failed"); }, /fetch failed/],
+  ["network error", () => { throw new TypeError("fetch failed", { cause: { code: "ENOTFOUND" } }); }, /could not be reached \(ENOTFOUND\)/],
 ];
 
 for (const [name, onBatch, message] of batchFailures) {

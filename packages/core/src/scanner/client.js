@@ -14,6 +14,11 @@ async function requestJson(path, init, { fetch, timeoutMs }) {
     if (cause.name === "TimeoutError") {
       throw new Error(`OSV request timed out after ${timeoutMs} ms`, { cause });
     }
+    // fetch() reports every connection problem as "fetch failed" and keeps the reason in `cause`.
+    if (cause instanceof TypeError) {
+      const reason = cause.cause?.code ?? cause.message;
+      throw new Error(`OSV could not be reached (${reason})`, { cause });
+    }
     if (cause instanceof SyntaxError) throw new Error("OSV returned invalid JSON", { cause });
     throw cause;
   }

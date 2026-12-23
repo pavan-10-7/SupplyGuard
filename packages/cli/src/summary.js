@@ -21,7 +21,7 @@ function formatUsageScan({ usageScan: scan }) {
 function formatProblems({ vulnerabilityScan, usageScan }) {
   const problems = [
     ...vulnerabilityScan.errors.map(({ message, vulnerabilityId, dependencyId }) =>
-      ["OSV", vulnerabilityId ?? dependencyId, message].filter(Boolean).join(": ")
+      [vulnerabilityId ?? dependencyId, message].filter(Boolean).join(": ")
     ),
     ...usageScan.warnings.map(({ file, message }) => `${file}: ${message}`),
   ];

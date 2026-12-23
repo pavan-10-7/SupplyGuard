@@ -1,0 +1,7 @@
+{
+  "name": "clean-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "escape-html": "1.0.3", "once": "1.4.0" }
+}

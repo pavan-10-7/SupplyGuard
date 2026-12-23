@@ -1,0 +1,45 @@
+{
+  "labelling": "Written by hand from the fixture source files before running the analyzer. 'references' lists every supported static pattern. 'runtimeUsed' lists direct dependencies the project really uses, including uses that static analysis cannot see.",
+  "fixtures": {
+    "usage-app": {
+      "references": [
+        "src/Banner.tsx:2:escape-html:import",
+        "src/index.mjs:3:dayjs:import",
+        "src/index.mjs:4:dayjs:import",
+        "src/index.mjs:7:clsx:re-export",
+        "src/index.mjs:12:nanoid:dynamic-import",
+        "src/time.cjs:1:ms:require",
+        "src/time.cjs:2:lodash:require"
+      ],
+      "runtimeUsed": ["clsx", "dayjs", "escape-html", "kleur", "lodash", "ms", "nanoid", "once", "prettier"],
+      "blindSpots": {
+        "kleur": "require() with a variable",
+        "once": "require() inside a wrapper function",
+        "prettier": "used only by an npm script"
+      }
+    },
+    "vulnerable-app": {
+      "references": ["src/index.js:1:minimist:import", "src/index.js:2:axios:import"],
+      "runtimeUsed": ["axios", "minimist"],
+      "blindSpots": {}
+    },
+    "clean-app": {
+      "references": ["src/index.js:1:escape-html:import", "src/index.js:2:once:import"],
+      "runtimeUsed": ["escape-html", "once"],
+      "blindSpots": {}
+    },
+    "scoped-app": {
+      "references": [
+        "src/index.js:1:@sindresorhus/is:import",
+        "src/index.js:2:@babel/code-frame:import"
+      ],
+      "runtimeUsed": ["@babel/code-frame", "@sindresorhus/is"],
+      "blindSpots": {}
+    },
+    "multi-version-app": {
+      "references": ["src/index.js:1:debug:require", "src/index.js:2:ms:require"],
+      "runtimeUsed": ["debug", "ms"],
+      "blindSpots": {}
+    }
+  }
+}

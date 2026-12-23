@@ -1,0 +1,7 @@
+{
+  "name": "scoped-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@babel/code-frame": "7.26.2", "@hapi/hoek": "11.0.7", "@sindresorhus/is": "7.0.1" }
+}

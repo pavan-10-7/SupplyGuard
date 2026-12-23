@@ -1,35 +1,44 @@
 import { readProject } from "./read-project.js";
 import { resolvePackagePath } from "./resolve.js";
-import { findExposurePaths } from "./paths.js";
+import { findExposure } from "./paths.js";
+import { createProjectCodeMatcher } from "./workspaces.js";
 
 const NODE_MODULES = "node_modules/";
-const MAX_STORED_PATHS = 10;
+const UNREACHABLE = { depth: null, pathCount: 0, paths: [] };
 
-const isInstalledPackage = (path, entry) => path.includes(NODE_MODULES) && !entry.link;
-const isLocalPackage = (path) => !path.includes(NODE_MODULES);
-
-function getPackageName(path, entry) {
-  return entry.name ?? path.slice(path.lastIndexOf(NODE_MODULES) + NODE_MODULES.length);
-}
-
-function getDeclaredNames(entry, isLocal) {
+function getDeclaredNames(entry, includeDev) {
   return Object.keys({
     ...entry.dependencies,
     ...entry.optionalDependencies,
     ...entry.peerDependencies,
-    ...(isLocal ? entry.devDependencies : {}),
+    ...(includeDev ? entry.devDependencies : {}),
   });
 }
 
-/** Installed packages that `path` depends on. Links to local packages are not included. */
-function getInstalledDependencies(packages, path) {
-  const hasPackage = (key) => Object.hasOwn(packages, key);
+/** Wraps the lockfile's packages with the questions the parser asks about them. */
+function createLockfileView(packages) {
+  const isProjectCode = createProjectCodeMatcher(packages[""]);
+  const hasPackage = (path) => Object.hasOwn(packages, path);
+  // A link entry points to a folder that has its own entry with the package details.
+  const getContentPath = (path) =>
+    packages[path].link && hasPackage(packages[path].resolved ?? "") ? packages[path].resolved : path;
+  const isInstalled = (path) => path.includes(NODE_MODULES) && !isProjectCode(getContentPath(path));
 
-  const resolved = getDeclaredNames(packages[path], isLocalPackage(path))
-    .map((name) => resolvePackagePath(hasPackage, path, name))
-    .filter((key) => key !== null && isInstalledPackage(key, packages[key]));
+  const getDependencyIds = (path) => {
+    const contentPath = getContentPath(path);
+    const resolved = getDeclaredNames(packages[contentPath], isProjectCode(contentPath))
+      .map((name) => resolvePackagePath(hasPackage, contentPath, name))
+      .filter((id) => id !== null && isInstalled(id));
+    return [...new Set(resolved)].sort();
+  };
 
-  return [...new Set(resolved)].sort();
+  const paths = Object.keys(packages);
+  return {
+    ids: paths.filter(isInstalled).sort(),
+    projectPaths: paths.filter(isProjectCode),
+    getDependencyIds,
+    getEntry: (id) => ({ ...packages[getContentPath(id)], isLocal: Boolean(packages[id].link) }),
+  };
 }
 
 function invertEdges(dependsOn) {
@@ -40,46 +49,35 @@ function invertEdges(dependsOn) {
   return dependedOnBy;
 }
 
-function createDependency({ id, entry, directIds, dependsOn, dependedOnBy, paths }) {
-  return {
-    id,
-    name: getPackageName(id, entry),
-    version: entry.version ?? null,
-    direct: directIds.has(id),
-    dev: Boolean(entry.dev || entry.devOptional),
-    optional: Boolean(entry.optional || entry.devOptional),
-    reachable: paths.length > 0,
-    depth: paths[0]?.length ?? null,
-    dependsOn: dependsOn.get(id),
-    dependedOnBy: dependedOnBy.get(id),
-    paths: paths.slice(0, MAX_STORED_PATHS),
-    pathCount: paths.length,
-  };
-}
-
 /** Reads a project's package-lock.json (v2 or v3) into a dependency graph. */
 export async function parseLockfile(projectPath) {
   const { project, packages } = await readProject(projectPath);
+  const lockfile = createLockfileView(packages);
 
-  const ids = Object.keys(packages).filter((path) => isInstalledPackage(path, packages[path])).sort();
-  const dependsOn = new Map(ids.map((id) => [id, getInstalledDependencies(packages, id)]));
+  const dependsOn = new Map(lockfile.ids.map((id) => [id, lockfile.getDependencyIds(id)]));
   const dependedOnBy = invertEdges(dependsOn);
+  const directIds = new Set(lockfile.projectPaths.flatMap(lockfile.getDependencyIds));
+  const exposure = findExposure([...directIds].sort(), dependsOn);
 
-  // The root and any workspace packages are the project's own code.
-  const localPaths = Object.keys(packages).filter(isLocalPackage);
-  const directIds = new Set(localPaths.flatMap((path) => getInstalledDependencies(packages, path)));
-  const exposurePaths = findExposurePaths([...directIds].sort(), dependsOn);
-
-  const dependencies = ids.map((id) =>
-    createDependency({
+  const dependencies = lockfile.ids.map((id) => {
+    const entry = lockfile.getEntry(id);
+    const { depth, pathCount, paths } = exposure.get(id) ?? UNREACHABLE;
+    return {
       id,
-      entry: packages[id],
-      directIds,
-      dependsOn,
-      dependedOnBy,
-      paths: exposurePaths.get(id) ?? [],
-    })
-  );
+      name: entry.name ?? id.slice(id.lastIndexOf(NODE_MODULES) + NODE_MODULES.length),
+      version: entry.version ?? null,
+      local: entry.isLocal,
+      direct: directIds.has(id),
+      dev: Boolean(entry.dev || entry.devOptional),
+      optional: Boolean(entry.optional || entry.devOptional),
+      reachable: depth !== null,
+      depth,
+      dependsOn: dependsOn.get(id),
+      dependedOnBy: dependedOnBy.get(id),
+      paths,
+      pathCount,
+    };
+  });
 
   return { project, dependencies };
 }

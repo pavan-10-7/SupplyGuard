@@ -167,3 +167,18 @@ test("reports an unreadable directory", { skip: process.getuid?.() === 0 || proc
   assert.equal(scan.warnings[0].file, "locked");
   assert.equal(usage[0].status, "unknown");
 });
+
+test("parses declaration files", async (t) => {
+  const { scan } = await analyzeSource(t, "export const v: string;\nexport function f(): void;", [], "g.d.ts");
+
+  assert.equal(scan.status, "success");
+});
+
+test("does not leak the absolute path of an unreadable file", { skip: process.getuid?.() === 0 || process.platform === "win32" }, async (t) => {
+  const root = await createProject(t, { "x.js": "" });
+  await chmod(join(root, "x.js"), 0o000);
+
+  const { scan } = await analyzeUsage(root, []);
+
+  assert.deepEqual(scan.warnings, [{ file: "x.js", message: "Cannot be read (EACCES)" }]);
+});

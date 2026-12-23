@@ -6,6 +6,7 @@ import traverseModule from "@babel/traverse";
 // @babel/traverse is CommonJS, so Node exposes its function on `.default`.
 const traverse = traverseModule.default ?? traverseModule;
 
+const DECLARATION_PLUGINS = [["typescript", { dts: true }]];
 const PLUGINS_BY_EXTENSION = {
   ".ts": ["typescript", "decorators-legacy"],
   ".tsx": ["typescript", "jsx", "decorators-legacy"],
@@ -21,6 +22,11 @@ export function getPackageName(specifier) {
   return second ? `${first}/${second}` : null;
 }
 
+function getPlugins(file) {
+  if (file.endsWith(".d.ts")) return DECLARATION_PLUGINS;
+  return PLUGINS_BY_EXTENSION[extname(file)] ?? DEFAULT_PLUGINS;
+}
+
 function getCallKind({ callee }) {
   if (callee.type === "Import") return "dynamic-import";
   return callee.type === "Identifier" && callee.name === "require" ? "require" : null;
@@ -31,7 +37,7 @@ export function findPackageReferences(source, file) {
   const ast = parse(source, {
     sourceType: "unambiguous",
     allowReturnOutsideFunction: true,
-    plugins: PLUGINS_BY_EXTENSION[extname(file)] ?? DEFAULT_PLUGINS,
+    plugins: getPlugins(file),
   });
   const references = [];
 

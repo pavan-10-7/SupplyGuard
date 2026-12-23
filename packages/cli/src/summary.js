@@ -1,8 +1,7 @@
+import { clean } from "./text.js";
+
 const MAX_FINDINGS = 10;
 const MAX_PROBLEMS = 5;
-
-// Report text comes from OSV and lockfiles; control characters could alter the terminal.
-const clean = (value) => String(value ?? "").replace(/[\u0000-\u001f\u007f-\u009f]/g, " ");
 
 function formatVulnerabilityScan({ vulnerabilityScan: scan, summary }) {
   const checked = `${scan.scannedCount} of ${scan.queryCount} package versions checked`;

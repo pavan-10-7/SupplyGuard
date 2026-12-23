@@ -194,3 +194,33 @@ test("is failed when no dependency could be queried", async () => {
 
   assert.equal(report.status, "failed");
 });
+
+test("does not send local packages to OSV", async () => {
+  const osv = createFakeOsv();
+
+  const report = await scanVulnerabilities([{ ...dependency("private-lib"), local: true }], osv);
+
+  assert.equal(osv.calls.length, 0);
+  assert.equal(report.status, "success");
+  assert.equal(report.results[0].vulnerabilities, null);
+});
+
+test("drops malformed parts of an advisory without failing the scan", async () => {
+  const osv = createFakeOsv({
+    vulnsByPackage: { "a@1.0.0": ["GHSA-1"] },
+    advisories: {
+      "GHSA-1": {
+        id: "GHSA-1", summary: { x: 1 }, aliases: [null, "CVE-1"], references: [null, { url: "https://example.com" }],
+        affected: [null, { package: { name: "a", ecosystem: "npm" }, ranges: [null, { events: [null] }] }], severity: [null],
+      },
+    },
+  });
+
+  const report = await scanVulnerabilities([dependency("a")], osv);
+  const [record] = report.results[0].vulnerabilities;
+
+  assert.equal(record.summary, null);
+  assert.deepEqual(record.aliases, ["CVE-1"]);
+  assert.equal(record.references.length, 1);
+  assert.equal(record.severity, "UNKNOWN");
+});

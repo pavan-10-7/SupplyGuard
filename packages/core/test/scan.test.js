@@ -76,3 +76,28 @@ test("validateReport explains what is wrong", async (t) => {
   assert.match(validateReport({ ...report, summary })[0], /vulnerabilityCount/);
   assert.match(validateReport({ ...report, dependencies: [], summary: { ...report.summary, dependencyCount: 0 } })[0], /unknown dependency/);
 });
+
+test("validateReport rejects items that would break a consumer", async (t) => {
+  const root = await createNpmProject(t, packages, { "index.js": 'import "a";' });
+  const report = await scan(root, { osv: createVulnerableOsv() });
+  const change = (field, overrides) => ({
+    ...report,
+    [field]: [{ ...report[field][0], ...overrides }, ...report[field].slice(1)],
+  });
+
+  const broken = [
+    change("dependencies", { paths: [["ghost"]] }),
+    change("dependencies", { dependsOn: ["ghost"] }),
+    change("dependencies", { paths: [null] }),
+    change("dependencies", { version: { a: 1 } }),
+    change("vulnerabilities", { references: [null] }),
+    change("vulnerabilities", { summary: { a: 1 } }),
+    change("usage", { evidence: [null] }),
+    change("findings", { rationale: [null] }),
+    { ...report, project: { ...report.project, name: { a: 1 } } },
+    { ...report, vulnerabilityScan: { ...report.vulnerabilityScan, errors: [null] } },
+    { ...report, usageScan: { ...report.usageScan, warnings: [null] } },
+  ];
+
+  for (const item of broken) assert.notDeepEqual(validateReport(item), []);
+});

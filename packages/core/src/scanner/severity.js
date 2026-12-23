@@ -1,3 +1,5 @@
+import { objectsIn, textOrNull } from "../values.js";
+
 const DATABASE_LABELS = new Set(["CRITICAL", "HIGH", "MODERATE", "MEDIUM", "LOW"]);
 
 const CVSS_BANDS = [
@@ -50,10 +52,10 @@ function calculateCvssV3(vector) {
  * vector, else UNKNOWN. A missing severity is never reported as low.
  */
 export function normalizeSeverity(advisory) {
-  const label = String(advisory.database_specific?.severity ?? "").toUpperCase();
+  const label = (textOrNull(advisory.database_specific?.severity) ?? "").toUpperCase();
   if (DATABASE_LABELS.has(label)) return { severity: label, severitySource: "database" };
 
-  const vector = advisory.severity?.find?.(({ type }) => type === "CVSS_V3")?.score;
+  const vector = objectsIn(advisory.severity).find(({ type }) => type === "CVSS_V3")?.score;
   const score = vector ? calculateCvssV3(vector) : null;
   const band = score === null ? undefined : CVSS_BANDS.find(({ min }) => score >= min);
 

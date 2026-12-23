@@ -11,6 +11,12 @@ function Messages({ items }) {
   );
 }
 
+/** Explains an empty list without making an unfinished lookup look clean. */
+export function EmptyResults({ report, children }) {
+  const isUnchecked = report.vulnerabilityScan.status === "failed";
+  return <p className="text-sm text-slate-600">{isUnchecked ? "Vulnerabilities were not checked." : children}</p>;
+}
+
 /** Warnings about incomplete coverage, shown above every view. */
 export function ScanNotices({ report }) {
   const { vulnerabilityScan, usageScan } = report;

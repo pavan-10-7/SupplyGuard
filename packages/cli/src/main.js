@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import { scan as scanProject, ScanError } from "@supplyguard/core";
 import { formatSummary } from "./summary.js";
+import { clean } from "./text.js";
 
 export const EXIT = { ok: 0, fatal: 1, vulnerabilitiesNotChecked: 2 };
 
@@ -42,7 +43,7 @@ export async function run(argv, { scan = scanProject, stdout = console.log, stde
   try {
     args = parseArguments(argv);
   } catch (error) {
-    stderr(`${error.message}\n\n${USAGE}`);
+    stderr(`${clean(error.message)}\n\n${USAGE}`);
     return EXIT.fatal;
   }
   if (args.help) {
@@ -55,7 +56,7 @@ export async function run(argv, { scan = scanProject, stdout = console.log, stde
     report = await scan(args.target, { includeAbsolutePath: args.includeAbsolutePath });
   } catch (error) {
     if (!(error instanceof ScanError)) throw error;
-    stderr(`Scan failed: ${error.message}`);
+    stderr(clean(`Scan failed: ${error.message}`));
     return EXIT.fatal;
   }
 

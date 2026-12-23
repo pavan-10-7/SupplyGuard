@@ -1,9 +1,9 @@
 import { fetchAdvisory, queryBatch } from "./client.js";
 import { normalizeSeverity } from "./severity.js";
+import { isText, objectsIn, textOrNull, textsIn } from "../values.js";
 
 const DEFAULT_OPTIONS = { batchSize: 100, timeoutMs: 15_000, concurrency: 8 };
 
-const asArray = (value) => (Array.isArray(value) ? value : []);
 const getKey = ({ name, version }) => `${name}@${version}`;
 
 function resolveOptions(options) {
@@ -59,24 +59,24 @@ async function fetchAdvisories(ids, options) {
 }
 
 function normalizeAdvisory(advisory, packageName) {
-  const affected = asArray(advisory.affected).filter(
+  const affected = objectsIn(advisory.affected).filter(
     ({ package: pkg }) => pkg?.ecosystem === "npm" && pkg.name === packageName
   );
   const fixedVersions = affected
-    .flatMap(({ ranges }) => asArray(ranges))
-    .flatMap(({ events }) => asArray(events))
-    .flatMap(({ fixed }) => (fixed ? [fixed] : []));
+    .flatMap(({ ranges }) => objectsIn(ranges))
+    .flatMap(({ events }) => objectsIn(events))
+    .flatMap(({ fixed }) => (isText(fixed) ? [fixed] : []));
 
   return {
     id: advisory.id,
-    summary: advisory.summary ?? null,
-    details: advisory.details ?? null,
-    aliases: asArray(advisory.aliases),
+    summary: textOrNull(advisory.summary),
+    details: textOrNull(advisory.details),
+    aliases: textsIn(advisory.aliases),
     ...normalizeSeverity(advisory),
-    cvss: asArray(advisory.severity),
-    published: advisory.published ?? null,
-    modified: advisory.modified ?? null,
-    references: asArray(advisory.references),
+    cvss: objectsIn(advisory.severity),
+    published: textOrNull(advisory.published),
+    modified: textOrNull(advisory.modified),
+    references: objectsIn(advisory.references).filter(({ url }) => isText(url)),
     affected,
     fixedVersions: [...new Set(fixedVersions)],
   };
@@ -95,7 +95,9 @@ function getStatus({ scannedCount, errors }) {
 export async function scanVulnerabilities(dependencies, options = {}) {
   const resolved = resolveOptions(options);
 
-  const versioned = dependencies.filter(({ version }) => version);
+  // Local packages are private code: OSV has no data for them and their names stay private.
+  const published = dependencies.filter(({ local }) => !local);
+  const versioned = published.filter(({ version }) => version);
   const queries = [
     ...new Map(
       versioned.map(({ name, version }) => {
@@ -104,7 +106,7 @@ export async function scanVulnerabilities(dependencies, options = {}) {
       })
     ).values(),
   ];
-  const versionErrors = dependencies
+  const versionErrors = published
     .filter(({ version }) => !version)
     .map(({ id }) => ({ stage: "query", dependencyId: id, message: "Package has no installed version to look up" }));
 
@@ -112,13 +114,13 @@ export async function scanVulnerabilities(dependencies, options = {}) {
   const uniqueIds = [...new Set([...idsByKey.values()].flat())];
   const { advisories, errors: advisoryErrors } = await fetchAdvisories(uniqueIds, resolved);
 
+  const getAdvisoryIds = (dependency) => (dependency.local ? undefined : idsByKey.get(getKey(dependency)));
   const results = dependencies.map((dependency) => ({
     dependencyId: dependency.id,
     name: dependency.name,
     version: dependency.version,
     vulnerabilities:
-      idsByKey
-        .get(getKey(dependency))
+      getAdvisoryIds(dependency)
         ?.map((id) => normalizeAdvisory(advisories.get(id) ?? { id }, dependency.name)) ?? null,
   }));
 

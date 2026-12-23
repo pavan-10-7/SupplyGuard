@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Background, Controls, Handle, Position, ReactFlow } from "@xyflow/react";
 import { Panel, RiskBadge, SearchBox, Select } from "../components/ui.jsx";
+import { EmptyResults } from "../components/ScanNotices.jsx";
 import { buildGraph } from "../lib/graph.js";
 import { formatPackage } from "../lib/report-index.js";
 
@@ -77,7 +78,11 @@ export function Graph({ report, index }) {
         </p>
       )}
       {nodes.length === 0 ? (
-        <p className="text-sm text-slate-600">No packages to show.</p>
+        mode === "vulnerable" ? (
+          <EmptyResults report={report}>No vulnerable packages to show.</EmptyResults>
+        ) : (
+          <p className="text-sm text-slate-600">No packages to show.</p>
+        )
       ) : (
         <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
           <div className="h-[32rem] rounded border border-slate-200">

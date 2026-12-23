@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { scan, validateReport } from "@supplyguard/core";
+import { scan, ScanError, validateReport } from "@supplyguard/core";
 import { run } from "../src/main.js";
 
 const fixture = fileURLToPath(new URL("../../../fixtures/basic-app", import.meta.url));
@@ -110,4 +110,15 @@ test("prints help", async () => {
 
   assert.equal(code, 0);
   assert.match(stdout, /Exit codes/);
+});
+
+test("removes terminal control characters from errors", async () => {
+  const output = [];
+  const code = await run(["scan", "x"], {
+    scan: async () => { throw new ScanError("TEST", "bad \u001b[2J\u0007 name"); },
+    stderr: (text) => output.push(text),
+  });
+
+  assert.equal(code, 1);
+  assert.doesNotMatch(output.join(""), /[\u0000-\u001f]/);
 });

@@ -5,8 +5,15 @@ import { findSourceFiles } from "./files.js";
 import { findPackageReferences } from "./references.js";
 
 async function analyzeFile(projectPath, file) {
+  let source;
   try {
-    const source = await readFile(join(projectPath, file), "utf8");
+    source = await readFile(join(projectPath, file), "utf8");
+  } catch (error) {
+    // The system's own message contains the absolute path, so only its code is reported.
+    return { file, warning: { file, message: `Cannot be read (${error.code})` } };
+  }
+
+  try {
     return { file, references: findPackageReferences(source, file) };
   } catch (error) {
     return { file, warning: { file, message: `Cannot be analyzed: ${error.message}` } };

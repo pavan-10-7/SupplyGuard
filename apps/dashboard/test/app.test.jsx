@@ -1,7 +1,8 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "../src/App.jsx";
+import { ErrorBoundary } from "../src/components/ErrorBoundary.jsx";
 import { PackageDetails } from "../src/views/Graph.jsx";
 import { createReportIndex } from "../src/lib/report-index.js";
 import { createReport } from "./helpers.js";
@@ -106,4 +107,45 @@ describe("views", () => {
 
     expect(screen.getByText("No package selected.")).toBeTruthy();
   });
+});
+
+describe("results that were not checked", () => {
+  const failed = () =>
+    createReport({ vulnerabilities: [], vulnerabilityScan: { status: "failed", scannedCount: 0, errors: [{ message: "down" }] } });
+
+  test.each(["Findings", "Vulnerabilities", "Graph"])("%s says so instead of looking clean", async (view) => {
+    await openReport(failed(), view);
+
+    expect(screen.getByText("Vulnerabilities were not checked.")).toBeTruthy();
+  });
+
+  test("dependencies mark each unchecked package", async () => {
+    await openReport(
+      createReport({ vulnerabilityScan: { status: "partial", scannedCount: 2, errors: [{ message: "x", packages: ["quiet-lib@1.0.0"] }] } }),
+      "Dependencies"
+    );
+
+    expect(screen.getAllByText("Not checked")).toHaveLength(1);
+  });
+});
+
+test("the same file can be opened again", async () => {
+  const loadDefault = async () => null;
+  render(<App loadDefault={loadDefault} />);
+  const input = screen.getByLabelText("Open report");
+
+  await userEvent.upload(input, new File([JSON.stringify(createReport())], "r.json", { type: "application/json" }));
+  await screen.findByRole("heading", { level: 1 });
+
+  expect(input.value).toBe("");
+});
+
+test("an unexpected display error shows a message", () => {
+  const Broken = () => { throw new Error("boom"); };
+  const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+
+  render(<ErrorBoundary><Broken /></ErrorBoundary>);
+
+  expect(screen.getByRole("alert").textContent).toMatch(/could not be displayed/);
+  logged.mockRestore();
 });

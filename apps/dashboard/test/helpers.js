@@ -2,7 +2,7 @@ import { scoreFindings, RISK_FORMULA_VERSION } from "@supplyguard/core/risk";
 import { SCHEMA_VERSION } from "@supplyguard/core/schema";
 
 const dependency = (name, overrides = {}) => ({
-  id: `node_modules/${name}`, name, version: "1.0.0", direct: true, dev: false, optional: false,
+  id: `node_modules/${name}`, name, version: "1.0.0", direct: true, dev: false, optional: false, local: false,
   reachable: true, depth: 1, dependsOn: [], dependedOnBy: [], paths: [[`node_modules/${name}`]], pathCount: 1,
   ...overrides,
 });

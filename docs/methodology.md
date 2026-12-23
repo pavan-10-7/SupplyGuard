@@ -42,5 +42,6 @@ evaluation. Any change needs a new `RISK_FORMULA_VERSION` and a rerun of the eva
 - Files in `node_modules`, `.git`, `dist`, `build`, `coverage` and `.next` are skipped, as are symbolic links.
 - `import type` counts as a reference even though it disappears at runtime.
 - Names that match a Node.js built-in, such as `events`, are treated as the built-in.
-- Private, Git and local packages are looked up by name and version, so OSV may have no data for them.
+- Local packages (`file:` and links) are listed but not looked up. Private registry and Git packages are
+  looked up by name and version, so their names are sent to OSV, which may have no data for them.
 - OSV only lists known advisories. No results does not mean no vulnerabilities.

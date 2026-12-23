@@ -11,7 +11,14 @@ const FILTER_OPTIONS = [["all", "All"], ["direct", "Direct"], ["transitive", "Tr
 
 function formatPath(dependency, index) {
   if (!dependency.reachable) return "Not reachable from the project";
+  if (dependency.paths.length === 0) return "Too long to show";
   return dependency.paths[0].map((id) => formatPackage(index.getDependency(id) ?? { name: id })).join(" → ");
+}
+
+function formatVulnerabilityCount(dependency, index) {
+  const state = index.getCheckState(dependency);
+  if (state === "checked") return index.getVulnerabilities(dependency.id).length;
+  return state === "local" ? "Local package" : "Not checked";
 }
 
 export function Dependencies({ report, index }) {
@@ -44,7 +51,7 @@ export function Dependencies({ report, index }) {
                 <td className="py-2 pr-4 text-slate-600">{formatPath(dependency, index)}</td>
                 <td className="py-2 pr-4">{usage?.status ?? "unknown"}</td>
                 <td className="py-2 pr-4 tabular-nums">{usage?.usageCount ?? 0}</td>
-                <td className="py-2 tabular-nums">{index.getVulnerabilities(dependency.id).length}</td>
+                <td className="py-2 tabular-nums">{formatVulnerabilityCount(dependency, index)}</td>
               </tr>
             );
           })}

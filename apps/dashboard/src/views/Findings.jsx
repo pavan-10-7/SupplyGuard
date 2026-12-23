@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Panel, RiskBadge, SearchBox, Select, SeverityBadge } from "../components/ui.jsx";
+import { EmptyResults } from "../components/ScanNotices.jsx";
 import { ScoringGuide } from "../components/ScoringGuide.jsx";
 import { matchesSearch } from "../lib/report-index.js";
 
@@ -53,7 +54,7 @@ export function Findings({ report }) {
         <Select label="Level" value={level} onChange={setLevel} options={LEVEL_OPTIONS} />
       </div>
       {visible.length === 0 ? (
-        <p className="text-sm text-slate-600">No findings to show.</p>
+        <EmptyResults report={report}>No findings to show.</EmptyResults>
       ) : (
         <ul className="divide-y divide-slate-200">
           {visible.map((finding) => <Finding key={finding.findingId} finding={finding} />)}

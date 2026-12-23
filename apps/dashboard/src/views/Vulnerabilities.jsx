@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DataTable, Panel, SafeLink, SearchBox, Select, SeverityBadge, osvUrl } from "../components/ui.jsx";
+import { EmptyResults } from "../components/ScanNotices.jsx";
 import { matchesSearch } from "../lib/report-index.js";
 
 function References({ references }) {
@@ -17,17 +18,13 @@ function References({ references }) {
 export function Vulnerabilities({ report }) {
   const [query, setQuery] = useState("");
   const [severity, setSeverity] = useState("");
-  const { vulnerabilities, vulnerabilityScan } = report;
+  const { vulnerabilities } = report;
   const severities = [...new Set(vulnerabilities.map((item) => item.severity))];
   const visible = vulnerabilities.filter(
     (item) =>
       (severity === "" || item.severity === severity) &&
       matchesSearch(query, [item.packageName, item.id, item.summary, ...item.aliases])
   );
-  const emptyMessage =
-    vulnerabilityScan.status === "failed"
-      ? "Vulnerabilities were not checked."
-      : "No known vulnerabilities to show. OSV lists only published advisories.";
 
   return (
     <Panel title={`Vulnerabilities (${visible.length} of ${vulnerabilities.length})`}>
@@ -41,7 +38,7 @@ export function Vulnerabilities({ report }) {
         />
       </div>
       {visible.length === 0 ? (
-        <p className="text-sm text-slate-600">{emptyMessage}</p>
+        <EmptyResults report={report}>No known vulnerabilities to show. OSV lists only published advisories.</EmptyResults>
       ) : (
         <DataTable headers={["Package", "Advisory", "Source severity", "Summary"]}>
           {visible.map((item) => (

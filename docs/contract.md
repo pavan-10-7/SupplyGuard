@@ -25,10 +25,12 @@ Dependency
   name            registry name (the real package for npm aliases)
   version         string | null
   direct, dev, optional   booleans
+  local           true for file: and linked packages, which are not looked up in OSV
   reachable       false when nothing in the project leads to this package
   depth           1 = direct dependency, null when unreachable
   dependsOn[], dependedOnBy[]   ids
-  paths[]         lists of ids: the shortest path through each direct dependency, at most 10
+  paths[]         lists of ids: the shortest path through each direct dependency, at most 10.
+                  Paths longer than 100 packages are left out
   pathCount       number of direct dependencies that lead here
 
 Vulnerability     one advisory applied to one installed package (an "association")
@@ -52,7 +54,8 @@ VulnerabilityScan
   scannedCount    pairs that were checked
   vulnerabilityCount        associations, equal to vulnerabilities.length
   uniqueVulnerabilityCount  distinct OSV ids
-  errors[]        { stage: "query" | "advisory", message, ... }
+  errors[]        { stage: "query" | "advisory", message }, plus packages[] ("name@version"),
+                  dependencyId or vulnerabilityId to say what was affected
 
 Usage
   dependencyId, packageName

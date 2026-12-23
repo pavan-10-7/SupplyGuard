@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { symlink } from "node:fs/promises";
 import { join } from "node:path";
 import { parseLockfile } from "../src/parser/index.js";
 import { createNpmProject, createProject, fixturePath } from "./helpers/project.js";
@@ -176,4 +177,98 @@ test("rejects invalid JSON and unusable lockfiles", async (t) => {
   await assert.rejects(parseLockfile(notObject), hasCode("INVALID_JSON"));
   await assert.rejects(parseLockfile(v1), hasCode("UNSUPPORTED_LOCKFILE"));
   await assert.rejects(parseLockfile(noPackages), hasCode("UNSUPPORTED_LOCKFILE"));
+});
+
+test("lists file: packages as local and keeps their dependencies transitive", async (t) => {
+  const root = await createNpmProject(t, {
+    "": { dependencies: { lib: "file:vendor/lib" }, workspaces: ["./packages/*"] },
+    "node_modules/lib": { resolved: "vendor/lib", link: true },
+    "node_modules/ms": { version: "2.0.0" },
+    "node_modules/ws": { resolved: "packages/ws", link: true },
+    "packages/ws": { version: "1.0.0" },
+    "vendor/lib": { version: "1.0.0", dependencies: { ms: "2.0.0" }, devDependencies: { absent: "1" } },
+  });
+
+  const { dependencies } = await parseLockfile(root);
+
+  assert.deepEqual(
+    dependencies.map(({ id, name, version, local, direct, depth }) => [id, name, version, local, direct, depth]),
+    [
+      ["node_modules/lib", "lib", "1.0.0", true, true, 1],
+      ["node_modules/ms", "ms", "2.0.0", false, false, 2],
+    ]
+  );
+});
+
+test("stays small when every package in a long chain is also direct", async (t) => {
+  const names = Array.from({ length: 1500 }, (_, index) => `p${index}`);
+  const root = await createNpmProject(t, {
+    "": { dependencies: Object.fromEntries(names.map((name) => [name, "1"])) },
+    ...Object.fromEntries(
+      names.map((name, index) => [
+        `node_modules/${name}`,
+        { version: "1.0.0", dependencies: names[index + 1] ? { [names[index + 1]]: "1" } : {} },
+      ])
+    ),
+  });
+
+  const { dependencies } = await parseLockfile(root);
+  const last = byId(dependencies, "node_modules/p1499");
+
+  assert.equal(last.pathCount, 1500);
+  assert.deepEqual(last.paths.map((path) => path.length), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+});
+
+test("omits very long paths but keeps the depth", async (t) => {
+  const names = Array.from({ length: 150 }, (_, index) => `p${index}`);
+  const root = await createNpmProject(t, {
+    "": { dependencies: { p0: "1" } },
+    ...Object.fromEntries(
+      names.map((name, index) => [
+        `node_modules/${name}`,
+        { version: "1.0.0", dependencies: names[index + 1] ? { [names[index + 1]]: "1" } : {} },
+      ])
+    ),
+  });
+
+  const { dependencies } = await parseLockfile(root);
+  const last = byId(dependencies, "node_modules/p149");
+
+  assert.deepEqual([last.depth, last.reachable, last.paths], [150, true, []]);
+});
+
+const malformedPackages = [
+  ["null package", { "": {}, "node_modules/a": null }],
+  ["null root", { "": null }],
+  ["missing root", { "node_modules/a": { version: "1.0.0" } }],
+  ["object name", { "": {}, "node_modules/a": { name: { toString: 1 } } }],
+  ["string dependencies", { "": { dependencies: "abc" } }],
+];
+
+for (const [name, packages] of malformedPackages) {
+  test(`rejects a lockfile with a ${name}`, async (t) => {
+    await assert.rejects(parseLockfile(await createNpmProject(t, packages)), hasCode("INVALID_LOCKFILE"));
+  });
+}
+
+test("ignores non-text project names", async (t) => {
+  const root = await createProject(t, {
+    "package.json": { name: { toString: 1 }, version: 2 },
+    "package-lock.json": { lockfileVersion: 3, packages: { "": {} } },
+  });
+
+  const { project } = await parseLockfile(root);
+
+  assert.deepEqual([project.name, project.version], [null, null]);
+});
+
+test("does not follow symbolic links or quote file contents in errors", async (t) => {
+  const root = await createProject(t, { secret: "TOKEN=abc123", "package-lock.json": {} });
+  await symlink(join(root, "secret"), join(root, "package.json"));
+  const invalid = await createProject(t, { "package.json": "TOKEN=abc123" });
+
+  await assert.rejects(parseLockfile(root), hasCode("FILE_UNREADABLE"));
+  await assert.rejects(parseLockfile(invalid), (error) =>
+    hasCode("INVALID_JSON")(error) && !error.message.includes("TOKEN")
+  );
 });

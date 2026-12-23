@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Notice } from "./components/ui.jsx";
+import { ErrorBoundary } from "./components/ErrorBoundary.jsx";
 import { ScanNotices } from "./components/ScanNotices.jsx";
 import { fetchDefaultReport, parseReport } from "./lib/load-report.js";
 import { createReportIndex } from "./lib/report-index.js";
@@ -20,6 +21,8 @@ const VIEWS = [
 function ReportPicker({ onOpen }) {
   const handleChange = async (event) => {
     const [file] = event.target.files;
+    // Without this, choosing the same file again would not trigger a change event.
+    event.target.value = "";
     if (file) onOpen(() => file.text().then(parseReport));
   };
   return (
@@ -100,7 +103,7 @@ export function App({ loadDefault = fetchDefaultReport }) {
         {state.status === "loading" && <p role="status">Loading report...</p>}
         {state.status === "empty" && <EmptyState />}
         {state.status === "error" && <Notice tone="error" title="The report could not be opened"><p>{state.message}</p></Notice>}
-        {state.status === "ready" && <ReportView key={state.report.project.scannedAt} report={state.report} />}
+        {state.status === "ready" && <ErrorBoundary><ReportView report={state.report} /></ErrorBoundary>}
       </main>
     </div>
   );

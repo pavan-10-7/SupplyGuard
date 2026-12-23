@@ -1,5 +1,5 @@
 {
-  "labelling": "Written by hand from the fixture source files before running the analyzer. 'references' lists every supported static pattern. 'runtimeUsed' lists direct dependencies the project really uses, including uses that static analysis cannot see.",
+  "labelling": "Written by hand from the fixture source files by the author of the analyzer, after trial scans of the same projects, so it is not a blind benchmark. An independent review is still needed. 'references' lists every supported static pattern. 'runtimeUsed' lists direct dependencies the project really uses, including uses that static analysis cannot see.",
   "fixtures": {
     "usage-app": {
       "references": [

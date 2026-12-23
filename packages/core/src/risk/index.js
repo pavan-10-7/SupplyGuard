@@ -1,5 +1,5 @@
 // Provisional engineering heuristics (PRD FR-05), not CVSS scores or
-// probabilities of exploitation. Rules are documented in docs/contract.md.
+// probabilities of exploitation. Rules are documented in docs/methodology.md.
 export const RISK_FORMULA_VERSION = "0.1-provisional";
 
 const BASE_SCORES = {

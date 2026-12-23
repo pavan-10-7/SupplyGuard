@@ -156,5 +156,10 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# SupplyGuard reports loaded by the dashboard
+
+# Browser test output
+playwright-report/
+test-results/
+
+# Reports saved for the earlier dashboard
 apps/dashboard/public/report.json

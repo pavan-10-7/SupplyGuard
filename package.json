@@ -10,10 +10,18 @@
     "node": ">=20"
   },
   "scripts": {
+    "start": "npm run build && npm start -w @supplyguard/server",
     "scan": "node packages/cli/bin/supplyguard.js scan",
-    "test": "npm test --workspaces --if-present && node --test evaluation/test/*.test.js",
-    "evaluate": "node evaluation/run.js",
     "dashboard": "npm run dev -w @supplyguard/dashboard",
-    "build": "npm run build --workspaces --if-present"
+    "server": "npm start -w @supplyguard/server",
+    "build": "npm run build -w @supplyguard/dashboard",
+    "test": "npm test --workspaces --if-present && node --test evaluation/test/*.test.js",
+    "test:e2e": "npm run build && playwright test",
+    "evaluate": "node evaluation/run.js",
+    "evaluate:formula": "node evaluation/sensitivity.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
   }
 }

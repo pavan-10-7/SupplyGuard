@@ -1,6 +1,130 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f3f4;
+  --surface: #ffffff;
+  --sunken: #faf8f9;
+  --line: #e4dee2;
+  --line-strong: #c9bfc6;
+  --ink: #1f1620;
+  --muted: #685c66;
+  --accent: #86316b;
+  --accent-soft: #f6e8f1;
+  --on-accent: #ffffff;
+  --critical: #dc3c3d;
+  --high: #ee7b45;
+  --medium: #fbb315;
+  --low: #519ced;
+  --critical-soft: #fdeaea;
+  --high-soft: #fdeee6;
+  --medium-soft: #fff4d9;
+  --low-soft: #e7f1fd;
+  --good: #0a8f1e;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #141014;
+  --surface: #1d171d;
+  --sunken: #181318;
+  --line: #342b33;
+  --line-strong: #54474f;
+  --ink: #f3edf1;
+  --muted: #aa9da7;
+  --accent: #e194c9;
+  --accent-soft: #3a2133;
+  --on-accent: #1f1620;
+  --critical: #ea5a5b;
+  --high: #f18a59;
+  --medium: #fbb315;
+  --low: #519ced;
+  --critical-soft: #3a1c1f;
+  --high-soft: #38241b;
+  --medium-soft: #352a14;
+  --low-soft: #1a2838;
+  --good: #35c04a;
+}
+
+@theme inline {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-critical: var(--critical);
+  --color-high: var(--high);
+  --color-medium: var(--medium);
+  --color-low: var(--low);
+  --color-critical-soft: var(--critical-soft);
+  --color-high-soft: var(--high-soft);
+  --color-medium-soft: var(--medium-soft);
+  --color-low-soft: var(--low-soft);
+  --color-good: var(--good);
+  --color-rail: #1d1220;
+  --color-rail-raised: #33233a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-[15px] leading-normal text-ink antialiased;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .rail :focus-visible {
+    outline-color: #e194c9;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.react-flow {
+  --xy-background-color: var(--sunken);
+  --xy-background-pattern-color: var(--line);
+  --xy-edge-stroke: var(--line-strong);
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--sunken);
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-border-color: var(--line);
+  --xy-attribution-background-color: transparent;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
 }

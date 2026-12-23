@@ -1,111 +1,100 @@
 import { useMemo, useState } from "react";
-import { Background, Controls, Handle, Position, ReactFlow } from "@xyflow/react";
-import { Panel, RiskBadge, SearchBox, Select } from "../components/ui.jsx";
-import { EmptyResults } from "../components/ScanNotices.jsx";
+import { Background, Controls, Handle, MarkerType, Position, ReactFlow } from "@xyflow/react";
+import { PackageDetails } from "../components/PackageDetails.jsx";
+import { getEmptyTitle } from "../components/ScanNotices.jsx";
+import { Card, EmptyMessage, LevelMeter, SearchBox, Select } from "../components/ui.jsx";
+import { formatPackage } from "../lib/format.js";
 import { buildGraph } from "../lib/graph.js";
-import { formatPackage } from "../lib/report-index.js";
 
 const MODE_OPTIONS = [["vulnerable", "Vulnerable packages and their paths"], ["all", "All packages"]];
 
-function PackageNode({ data, selected }) {
-  const { dependency, vulnerabilityCount } = data;
-  const color = vulnerabilityCount > 0 ? "border-red-600 bg-red-50" : "border-slate-400 bg-white";
-  const line = dependency.direct ? "border-2" : "border border-dashed";
-
+function PackageNode({ data }) {
+  const { dependency, topFinding, findingCount, emphasis } = data;
+  const border = emphasis === "selected" ? "border-accent ring-2 ring-accent" : emphasis === "path" ? "border-accent" : "border-line-strong";
   return (
-    <div className={`h-11 w-[190px] rounded px-2 py-1 text-xs ${color} ${line} ${selected ? "ring-2 ring-blue-500" : ""}`}>
-      <Handle type="target" position={Position.Left} />
-      <div className="truncate font-medium">{formatPackage(dependency)}</div>
-      <div className="text-slate-700">
-        {dependency.direct ? "direct" : "transitive"}
-        {vulnerabilityCount > 0 && `, ${vulnerabilityCount} ${vulnerabilityCount === 1 ? "vulnerability" : "vulnerabilities"}`}
-      </div>
-      <Handle type="source" position={Position.Right} />
+    <div className={`flex h-12 w-[200px] items-center gap-2.5 rounded-lg border bg-surface px-3 text-left transition-opacity ${border} ${dependency.direct ? "" : "border-dashed"} ${emphasis === "dimmed" ? "opacity-55" : ""}`}>
+      <Handle type="target" position={Position.Left} className="!size-1 !min-w-0 !border-0 !bg-transparent" />
+      <LevelMeter level={topFinding?.riskLevel} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] leading-tight font-semibold">{formatPackage(dependency)}</span>
+        <span className="block text-xs text-muted">{findingCount > 0 ? `${findingCount} found, top score ${topFinding.riskScore}` : dependency.direct ? "Direct" : "Transitive"}</span>
+      </span>
+      <Handle type="source" position={Position.Right} className="!size-1 !min-w-0 !border-0 !bg-transparent" />
     </div>
   );
 }
 
 const NODE_TYPES = { package: PackageNode };
 
-export function PackageDetails({ dependency, index }) {
-  const usage = index.getUsage(dependency.id);
-  const findings = index.getFindings(dependency.id);
+/** Marks the selected package and its path to the project, and fades the rest. */
+function emphasize({ nodes, edges }, selected) {
+  if (!selected) return { nodes, edges };
+  const path = selected.paths[0] ?? [selected.id];
+  const onPath = new Set(path);
+  const pathEdges = new Set(path.slice(1).map((id, position) => `${path[position]}>${id}`));
 
-  return (
-    <div className="space-y-2 text-sm">
-      <h3 className="font-semibold">{formatPackage(dependency)}</h3>
-      <p className="break-all text-slate-600">{dependency.id}</p>
-      <p>{dependency.direct ? "Direct" : "Transitive"} dependency, usage {usage?.status ?? "unknown"}</p>
-      {usage?.evidence.length > 0 && (
-        <ul className="list-disc pl-5">
-          {usage.evidence.map(({ file, line, kind }, position) => <li key={position}>{file}:{line} ({kind})</li>)}
-        </ul>
-      )}
-      <h4 className="font-medium">Findings ({findings.length})</h4>
-      <ul className="space-y-2">
-        {findings.map((finding) => (
-          <li key={finding.findingId}>
-            {finding.riskScore} <RiskBadge level={finding.riskLevel} /> {finding.title}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  return {
+    nodes: nodes.map((node) => {
+      const emphasis = node.id === selected.id ? "selected" : onPath.has(node.id) ? "path" : "dimmed";
+      return { ...node, data: { ...node.data, emphasis } };
+    }),
+    edges: edges.map((edge) =>
+      pathEdges.has(edge.id)
+        ? { ...edge, zIndex: 1, style: { stroke: "var(--accent)", strokeWidth: 2 }, markerEnd: { type: MarkerType.ArrowClosed, color: "var(--accent)" } }
+        : { ...edge, style: { opacity: 0.5 } }
+    ),
+  };
 }
 
-export function Graph({ report, index }) {
+export function Graph({ report, index, getUrl, navigate, item }) {
   const [mode, setMode] = useState("vulnerable");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(null);
-  const { nodes, edges, hiddenCount } = useMemo(
-    () => buildGraph({ report, index, mode, query }),
-    [report, index, mode, query]
-  );
-  const selected = selectedId ? index.getDependency(selectedId) : null;
+  const graph = useMemo(() => buildGraph({ report, index, mode, query }), [report, index, mode, query]);
+  const selected = item ? index.getDependency(item) : null;
+  const { nodes, edges } = useMemo(() => emphasize(graph, selected), [graph, selected]);
+  const emptyTitle = mode === "vulnerable" && query === "" ? getEmptyTitle(report, "No vulnerable packages") : "No packages match";
 
   return (
-    <Panel title="Dependency graph">
-      <div className="mb-3 flex flex-wrap gap-4">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <SearchBox label="Search packages" value={query} onChange={setQuery} />
         <Select label="Show" value={mode} onChange={setMode} options={MODE_OPTIONS} />
-        <SearchBox label="Search" value={query} onChange={setQuery} />
       </div>
-      <p className="mb-2 text-xs text-slate-600">
-        Red: has known vulnerabilities. Solid border: direct. Dashed border: transitive. Select a package for details.
-      </p>
-      {hiddenCount > 0 && (
-        <p role="status" className="mb-2 text-sm text-amber-900">
-          {hiddenCount} more packages are hidden to keep the graph readable. Search to narrow it down.
-        </p>
-      )}
       {nodes.length === 0 ? (
-        mode === "vulnerable" ? (
-          <EmptyResults report={report}>No vulnerable packages to show.</EmptyResults>
-        ) : (
-          <p className="text-sm text-slate-600">No packages to show.</p>
-        )
+        <Card><EmptyMessage title={emptyTitle} /></Card>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
-          <div className="h-[32rem] rounded border border-slate-200">
+        <div className="overflow-hidden rounded-xl border border-line bg-surface lg:grid lg:h-[calc(100dvh-17rem)] lg:min-h-[32rem] lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="h-[28rem] lg:h-auto">
             <ReactFlow
               key={`${mode}:${query}`}
-              nodes={nodes.map((node) => ({ ...node, selected: node.id === selectedId }))}
+              nodes={nodes}
               edges={edges}
               nodeTypes={NODE_TYPES}
-              onNodeClick={(_event, node) => setSelectedId(node.id)}
+              onNodeClick={(_event, node) => navigate(getUrl("graph", node.id))}
+              onPaneClick={() => selected && navigate(getUrl("graph"))}
               nodesDraggable={false}
               nodesConnectable={false}
-              minZoom={0.1}
+              minZoom={0.05}
               fitView
+              fitViewOptions={{ maxZoom: 1, padding: 0.12 }}
             >
               <Background />
               <Controls showInteractive={false} />
             </ReactFlow>
           </div>
-          <aside className="max-h-[32rem] overflow-y-auto">
-            {selected ? <PackageDetails dependency={selected} index={index} /> : <p className="text-sm text-slate-600">No package selected.</p>}
+          <aside aria-label="Selected package" className="overflow-y-auto border-line p-5 max-lg:border-t lg:border-l">
+            {selected ? (
+              <PackageDetails dependency={selected} index={index} projectName={report.project.name} getFindingUrl={(id) => getUrl("findings", id)} />
+            ) : (
+              <p className="text-sm text-muted">Select a package to see how it got into the project and what was found.</p>
+            )}
           </aside>
         </div>
       )}
-    </Panel>
+      <p className="text-sm text-muted">
+        Solid outline: direct dependency. Dashed outline: brought in by another package. Bars show the most urgent finding.
+        {graph.hiddenCount > 0 && <span role="status" className="font-medium text-ink"> {graph.hiddenCount} more packages are hidden. Search to find them.</span>}
+      </p>
+    </div>
   );
 }

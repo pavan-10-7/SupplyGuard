@@ -1,7 +1,7 @@
 import dagre from "@dagrejs/dagre";
 
 export const MAX_GRAPH_NODES = 150;
-const NODE_SIZE = { width: 190, height: 44 };
+const NODE_SIZE = { width: 200, height: 48 };
 
 /** Ids to draw, most relevant first, before the size limit is applied. */
 function selectIds({ report, index, mode, query }) {
@@ -20,7 +20,7 @@ function selectIds({ report, index, mode, query }) {
 
 function layout(ids, edges) {
   const graph = new dagre.graphlib.Graph();
-  graph.setGraph({ rankdir: "LR", nodesep: 12, ranksep: 70 });
+  graph.setGraph({ rankdir: "LR", nodesep: 14, ranksep: 64 });
   graph.setDefaultEdgeLabel(() => ({}));
   ids.forEach((id) => graph.setNode(id, { ...NODE_SIZE }));
   edges.forEach(({ source, target }) => graph.setEdge(source, target));
@@ -50,12 +50,13 @@ export function buildGraph({ report, index, mode, query = "" }) {
 
   const nodes = ids.map((id) => {
     const dependency = index.getDependency(id);
+    const findings = index.getFindings(id);
     return {
       id,
       position: positions.get(id),
       ...NODE_SIZE,
       type: "package",
-      data: { dependency, vulnerabilityCount: index.getVulnerabilities(id).length },
+      data: { dependency, topFinding: findings[0], findingCount: findings.length },
     };
   });
 

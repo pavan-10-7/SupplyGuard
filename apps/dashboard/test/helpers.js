@@ -20,7 +20,7 @@ export function createReport({ dependencies, vulnerabilities, vulnerabilityScan,
   const vulns = vulnerabilities ?? [
     {
       id: "GHSA-test", dependencyId: "node_modules/deep-lib", packageName: "deep-lib", version: "1.0.0",
-      severity: "HIGH", summary: "Example advisory", aliases: ["CVE-0000-0001"],
+      severity: "HIGH", summary: "Example advisory", details: "Longer text", fixedVersions: ["1.0.1"], aliases: ["CVE-0000-0001"],
       references: [{ type: "WEB", url: "https://example.com/a" }, { type: "WEB", url: "javascript:alert(1)" }],
     },
   ];
@@ -43,9 +43,35 @@ export function createReport({ dependencies, vulnerabilities, vulnerabilityScan,
     usage,
     usageScan: { status: "success", filesAnalyzed: 1, filesSkipped: 0, warnings: [], ...usageScan },
     findings,
-    summary: { dependencyCount: deps.length, vulnerabilityCount: vulns.length, findingCount: findings.length },
+    summary: { dependencyCount: deps.length, vulnerabilityCount: vulns.length, findingCount: findings.length,
+      vulnerabilityScanStatus: vulnerabilityScan?.status ?? "success", usageScanStatus: usageScan?.status ?? "success",
+    },
   };
 }
 
 export const createLargeReport = (count) =>
   createReport({ dependencies: Array.from({ length: count }, (_, i) => dependency(`lib-${i}`)), vulnerabilities: [] });
+
+export const createScan = (id, report, overrides = {}) => ({
+  id, projectPath: "/work/test-project", projectName: report.project.name, projectVersion: "1.0.0",
+  scannedAt: report.project.scannedAt, summary: report.summary, levels: { CRITICAL: 0, HIGH: report.findings.length, MEDIUM: 0, LOW: 0 },
+  findingIds: report.findings.map(({ findingId }) => findingId), ...overrides,
+});
+
+/** Stands in for the local server. `routes` maps "METHOD /path" to data, or to a function that may throw. */
+export function mockServer(routes) {
+  const calls = [];
+  globalThis.fetch = async (url, { method = "GET", body } = {}) => {
+    const key = `${method} ${decodeURIComponent(String(url).replace("/api", ""))}`;
+    calls.push({ key, body: body && JSON.parse(body) });
+    if (!(key in routes)) return Response.json({ success: false, data: null, error: `No route ${key}` }, { status: 404 });
+    try {
+      const route = routes[key];
+      const data = typeof route === "function" ? await route() : route;
+      return Response.json({ success: true, data, error: null });
+    } catch (error) {
+      return Response.json({ success: false, data: null, error: error.message }, { status: 422 });
+    }
+  };
+  return calls;
+}

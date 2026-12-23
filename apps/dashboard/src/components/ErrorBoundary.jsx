@@ -1,7 +1,7 @@
 import { Component } from "react";
 import { Notice } from "./ui.jsx";
 
-/** Keeps the header usable, so another report can be opened, if a view fails. */
+/** Keeps the rest of the app usable if a view fails. */
 export class ErrorBoundary extends Component {
   state = { hasError: false };
 
@@ -11,6 +11,6 @@ export class ErrorBoundary extends Component {
 
   render() {
     if (!this.state.hasError) return this.props.children;
-    return <Notice tone="error" title="This report could not be displayed"><p>Try running the scan again.</p></Notice>;
+    return <Notice tone="error" title="This report could not be displayed"><p>Try scanning the project again.</p></Notice>;
   }
 }

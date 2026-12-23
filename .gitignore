@@ -155,3 +155,11 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+
+# Browser test output
+playwright-report/
+test-results/
+
+# Reports saved for the earlier dashboard
+apps/dashboard/public/report.json

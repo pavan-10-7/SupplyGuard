@@ -3,8 +3,14 @@
   "version": "0.1.0",
   "type": "module",
   "main": "src/index.js",
-  "exports": { ".": "./src/index.js" },
-  "scripts": { "test": "node --test" },
+  "exports": {
+    ".": "./src/index.js",
+    "./schema": "./src/schema/index.js",
+    "./risk": "./src/risk/index.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
   "dependencies": {
     "@babel/parser": "^7.25.0",
     "@babel/traverse": "^7.25.0"

@@ -1,0 +1,6 @@
+{
+  "name": "multi-version-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": { "debug": "4.3.4", "ms": "2.0.0", "send": "0.17.1" }
+}

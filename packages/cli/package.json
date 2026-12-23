@@ -3,5 +3,6 @@
   "version": "0.1.0",
   "type": "module",
   "bin": { "supplyguard": "bin/supplyguard.js" },
+  "scripts": { "test": "node --test" },
   "dependencies": { "@supplyguard/core": "*" }
 }

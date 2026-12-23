@@ -1,0 +1,1317 @@
+{
+  "environment": {
+    "Date (UTC)": "2026-12-23T16:19:47.288Z",
+    "Commit": "1774e8f97376dafb571fac116651aee52e5167f6",
+    "Node.js": "v26.13.1",
+    "npm": "11.20.0",
+    "System": "Darwin 27.2.0 arm64",
+    "Risk formula": "0.1-provisional"
+  },
+  "runs": 3,
+  "experiments": [
+    {
+      "id": "basic-app",
+      "scannedAt": "2026-12-23T16:19:21.140Z",
+      "lockfileVersion": 3,
+      "dependencyCount": 51,
+      "directCount": 2,
+      "graph": {
+        "packages": {
+          "truePositives": 51,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "direct": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "edges": {
+          "truePositives": 84,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "osv": {
+        "status": "success",
+        "queryCount": 51,
+        "scannedCount": 51,
+        "vulnerabilityCount": 20,
+        "uniqueVulnerabilityCount": 20,
+        "errors": []
+      },
+      "vulnerabilities": [
+        {
+          "vulnerabilityId": "GHSA-27r3-jxmh-p828",
+          "dependencyId": "node_modules/body-parser",
+          "version": "1.19.0",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-qwcr-r2fm-qrc7",
+          "dependencyId": "node_modules/body-parser",
+          "version": "1.19.0",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-v422-hmwv-36x6",
+          "dependencyId": "node_modules/body-parser",
+          "version": "1.19.0",
+          "severity": "LOW",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-pxg6-pf52-xh8x",
+          "dependencyId": "node_modules/cookie",
+          "version": "0.4.0",
+          "severity": "LOW",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-qw6h-vgh9-j6wx",
+          "dependencyId": "node_modules/express",
+          "version": "4.17.1",
+          "severity": "LOW",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-rv95-896h-c2vc",
+          "dependencyId": "node_modules/express",
+          "version": "4.17.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-29mw-wpgm-hmr9",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-35jh-r3h4-6jhm",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-r5fr-rjxr-66jc",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-xxjr-mmjv-4gpg",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-37ch-88jc-xwx2",
+          "dependencyId": "node_modules/path-to-regexp",
+          "version": "0.1.7",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-9wv6-86v2-598j",
+          "dependencyId": "node_modules/path-to-regexp",
+          "version": "0.1.7",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-rhx6-c78j-4q9w",
+          "dependencyId": "node_modules/path-to-regexp",
+          "version": "0.1.7",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-4mjr-xmp4-gh2g",
+          "dependencyId": "node_modules/qs",
+          "version": "6.7.0",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-6pq8-jhm2-2vcw",
+          "dependencyId": "node_modules/qs",
+          "version": "6.7.0",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-6rw7-vpxm-498p",
+          "dependencyId": "node_modules/qs",
+          "version": "6.7.0",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-hrpp-h998-j3pp",
+          "dependencyId": "node_modules/qs",
+          "version": "6.7.0",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-w7fw-mjwx-w883",
+          "dependencyId": "node_modules/qs",
+          "version": "6.7.0",
+          "severity": "LOW",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-m6fv-jmcg-4jfg",
+          "dependencyId": "node_modules/send",
+          "version": "0.17.1",
+          "severity": "LOW",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-cm22-4g7w-348p",
+          "dependencyId": "node_modules/serve-static",
+          "version": "1.14.1",
+          "severity": "LOW",
+          "severitySource": "database"
+        }
+      ],
+      "filesAnalyzed": 0,
+      "filesSkipped": 0,
+      "usage": null,
+      "prioritization": {
+        "findings": 20,
+        "severities": {
+          "HIGH": 8,
+          "MODERATE": 6,
+          "LOW": 6
+        },
+        "riskLevels": {
+          "CRITICAL": 2,
+          "HIGH": 6,
+          "MEDIUM": 6,
+          "LOW": 6
+        },
+        "pairs": 190,
+        "reversedPairs": 0,
+        "tiesBroken": 26,
+        "distinctScores": 6,
+        "reproducibleScores": 20
+      },
+      "findings": [
+        {
+          "findingId": "GHSA-35jh-r3h4-6jhm:node_modules/lodash",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 85,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-r5fr-rjxr-66jc:node_modules/lodash",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 85,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-27r3-jxmh-p828:node_modules/body-parser",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-qwcr-r2fm-qrc7:node_modules/body-parser",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-37ch-88jc-xwx2:node_modules/path-to-regexp",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-9wv6-86v2-598j:node_modules/path-to-regexp",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-rhx6-c78j-4q9w:node_modules/path-to-regexp",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-hrpp-h998-j3pp:node_modules/qs",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-rv95-896h-c2vc:node_modules/express",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 60,
+          "riskLevel": "MEDIUM"
+        },
+        {
+          "findingId": "GHSA-29mw-wpgm-hmr9:node_modules/lodash",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 60,
+          "riskLevel": "MEDIUM"
+        },
+        {
+          "findingId": "GHSA-xxjr-mmjv-4gpg:node_modules/lodash",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 60,
+          "riskLevel": "MEDIUM"
+        },
+        {
+          "findingId": "GHSA-4mjr-xmp4-gh2g:node_modules/qs",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 45,
+          "riskLevel": "MEDIUM"
+        },
+        {
+          "findingId": "GHSA-6pq8-jhm2-2vcw:node_modules/qs",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 45,
+          "riskLevel": "MEDIUM"
+        },
+        {
+          "findingId": "GHSA-6rw7-vpxm-498p:node_modules/qs",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 45,
+          "riskLevel": "MEDIUM"
+        },
+        {
+          "findingId": "GHSA-qw6h-vgh9-j6wx:node_modules/express",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 35,
+          "riskLevel": "LOW"
+        },
+        {
+          "findingId": "GHSA-v422-hmwv-36x6:node_modules/body-parser",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 20,
+          "riskLevel": "LOW"
+        },
+        {
+          "findingId": "GHSA-pxg6-pf52-xh8x:node_modules/cookie",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 20,
+          "riskLevel": "LOW"
+        },
+        {
+          "findingId": "GHSA-w7fw-mjwx-w883:node_modules/qs",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 20,
+          "riskLevel": "LOW"
+        },
+        {
+          "findingId": "GHSA-m6fv-jmcg-4jfg:node_modules/send",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 20,
+          "riskLevel": "LOW"
+        },
+        {
+          "findingId": "GHSA-cm22-4g7w-348p:node_modules/serve-static",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 20,
+          "riskLevel": "LOW"
+        }
+      ],
+      "timings": {
+        "parseMs": 2,
+        "vulnerabilityMs": 2055,
+        "usageMs": 0
+      },
+      "isDeterministic": true,
+      "riskFormulaVersion": "0.1-provisional"
+    },
+    {
+      "id": "vulnerable-app",
+      "scannedAt": "2026-12-23T16:19:28.035Z",
+      "lockfileVersion": 3,
+      "dependencyCount": 4,
+      "directCount": 3,
+      "graph": {
+        "packages": {
+          "truePositives": 4,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "direct": {
+          "truePositives": 3,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "edges": {
+          "truePositives": 1,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "osv": {
+        "status": "success",
+        "queryCount": 4,
+        "scannedCount": 4,
+        "vulnerabilityCount": 27,
+        "uniqueVulnerabilityCount": 27,
+        "errors": []
+      },
+      "vulnerabilities": [
+        {
+          "vulnerabilityId": "GHSA-3g43-6gmg-66jw",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-3p68-rc4w-qgx5",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-43fc-jf86-j433",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-5c9x-8gcm-mpgx",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-62hf-57xw-28j9",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-6chq-wfr3-2hj9",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-7q8q-rj6j-mhjq",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-898c-q2cr-xwhg",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-cph5-m8f7-6c5x",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-fvcv-3m26-pcqx",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-hfxv-24rg-xrqf",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-j5f8-grm9-p9fc",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-jr5f-v2jv-69x6",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-m7pr-hjqh-92cm",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-mmx7-hfxf-jppx",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-p92q-9vqr-4j8v",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-pf86-5x62-jrwf",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-pjwm-pj3p-43mv",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-pmwg-cvhr-8vh7",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-vf2m-468p-8v99",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-w9j2-pvgh-6h63",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-wf5p-g6vw-rhxx",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-xhjh-pmcv-23jw",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "LOW",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-xx6v-rp6x-q39c",
+          "dependencyId": "node_modules/axios",
+          "version": "0.21.1",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-xvch-5gv4-984h",
+          "dependencyId": "node_modules/minimist",
+          "version": "1.2.5",
+          "severity": "CRITICAL",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-r683-j2x4-v87g",
+          "dependencyId": "node_modules/node-fetch",
+          "version": "2.6.0",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-w7rc-rwvf-8q5r",
+          "dependencyId": "node_modules/node-fetch",
+          "version": "2.6.0",
+          "severity": "LOW",
+          "severitySource": "database"
+        }
+      ],
+      "filesAnalyzed": 1,
+      "filesSkipped": 0,
+      "usage": {
+        "references": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "runtimeUse": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "prioritization": {
+        "findings": 27,
+        "severities": {
+          "CRITICAL": 1,
+          "HIGH": 12,
+          "MODERATE": 12,
+          "LOW": 2
+        },
+        "riskLevels": {
+          "CRITICAL": 12,
+          "HIGH": 13,
+          "MEDIUM": 1,
+          "LOW": 1
+        },
+        "pairs": 351,
+        "reversedPairs": 0,
+        "tiesBroken": 12,
+        "distinctScores": 6,
+        "reproducibleScores": 27
+      },
+      "findings": [
+        {
+          "findingId": "GHSA-xvch-5gv4-984h:node_modules/minimist",
+          "severity": "CRITICAL",
+          "baseScore": 90,
+          "riskScore": 100,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-3g43-6gmg-66jw:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-43fc-jf86-j433:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-6chq-wfr3-2hj9:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-cph5-m8f7-6c5x:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-hfxv-24rg-xrqf:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-j5f8-grm9-p9fc:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-jr5f-v2jv-69x6:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-p92q-9vqr-4j8v:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-pf86-5x62-jrwf:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-pjwm-pj3p-43mv:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-pmwg-cvhr-8vh7:node_modules/axios",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-r683-j2x4-v87g:node_modules/node-fetch",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 75,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-3p68-rc4w-qgx5:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-5c9x-8gcm-mpgx:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-62hf-57xw-28j9:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-7q8q-rj6j-mhjq:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-898c-q2cr-xwhg:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-fvcv-3m26-pcqx:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-m7pr-hjqh-92cm:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-mmx7-hfxf-jppx:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-vf2m-468p-8v99:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-w9j2-pvgh-6h63:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-wf5p-g6vw-rhxx:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-xx6v-rp6x-q39c:node_modules/axios",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-xhjh-pmcv-23jw:node_modules/axios",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 45,
+          "riskLevel": "MEDIUM"
+        },
+        {
+          "findingId": "GHSA-w7rc-rwvf-8q5r:node_modules/node-fetch",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 25,
+          "riskLevel": "LOW"
+        }
+      ],
+      "timings": {
+        "parseMs": 1,
+        "vulnerabilityMs": 2750,
+        "usageMs": 2
+      },
+      "isDeterministic": true,
+      "riskFormulaVersion": "0.1-provisional"
+    },
+    {
+      "id": "clean-app",
+      "scannedAt": "2026-12-23T16:19:36.278Z",
+      "lockfileVersion": 3,
+      "dependencyCount": 3,
+      "directCount": 2,
+      "graph": {
+        "packages": {
+          "truePositives": 3,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "direct": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "edges": {
+          "truePositives": 1,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "osv": {
+        "status": "success",
+        "queryCount": 3,
+        "scannedCount": 3,
+        "vulnerabilityCount": 0,
+        "uniqueVulnerabilityCount": 0,
+        "errors": []
+      },
+      "vulnerabilities": [],
+      "filesAnalyzed": 1,
+      "filesSkipped": 0,
+      "usage": {
+        "references": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "runtimeUse": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "prioritization": {
+        "findings": 0,
+        "severities": {},
+        "riskLevels": {},
+        "pairs": 0,
+        "reversedPairs": 0,
+        "tiesBroken": 0,
+        "distinctScores": 0,
+        "reproducibleScores": 0
+      },
+      "findings": [],
+      "timings": {
+        "parseMs": 1,
+        "vulnerabilityMs": 455,
+        "usageMs": 2
+      },
+      "isDeterministic": true,
+      "riskFormulaVersion": "0.1-provisional"
+    },
+    {
+      "id": "usage-app",
+      "scannedAt": "2026-12-23T16:19:37.875Z",
+      "lockfileVersion": 3,
+      "dependencyCount": 12,
+      "directCount": 11,
+      "graph": {
+        "packages": {
+          "truePositives": 12,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "direct": {
+          "truePositives": 11,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "edges": {
+          "truePositives": 1,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "osv": {
+        "status": "success",
+        "queryCount": 12,
+        "scannedCount": 12,
+        "vulnerabilityCount": 9,
+        "uniqueVulnerabilityCount": 9,
+        "errors": []
+      },
+      "vulnerabilities": [
+        {
+          "vulnerabilityId": "GHSA-29mw-wpgm-hmr9",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-35jh-r3h4-6jhm",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-r5fr-rjxr-66jc",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-xxjr-mmjv-4gpg",
+          "dependencyId": "node_modules/lodash",
+          "version": "4.17.20",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-xvch-5gv4-984h",
+          "dependencyId": "node_modules/minimist",
+          "version": "1.2.5",
+          "severity": "CRITICAL",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-28wg-ghj8-5hjv",
+          "dependencyId": "node_modules/nanoid",
+          "version": "3.3.8",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-2v37-7h3g-55p8",
+          "dependencyId": "node_modules/nanoid",
+          "version": "3.3.8",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-xwg4-73v4-xw9w",
+          "dependencyId": "node_modules/nanoid",
+          "version": "3.3.8",
+          "severity": "HIGH",
+          "severitySource": "database"
+        },
+        {
+          "vulnerabilityId": "GHSA-rfgr-cjwv-66j6",
+          "dependencyId": "node_modules/semver",
+          "version": "7.6.3",
+          "severity": "MODERATE",
+          "severitySource": "database"
+        }
+      ],
+      "filesAnalyzed": 4,
+      "filesSkipped": 0,
+      "usage": {
+        "references": {
+          "truePositives": 7,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "runtimeUse": {
+          "truePositives": 6,
+          "falsePositives": [],
+          "falseNegatives": [
+            "kleur",
+            "once",
+            "prettier"
+          ],
+          "precision": 1,
+          "recall": 0.667,
+          "f1": 0.8
+        }
+      },
+      "prioritization": {
+        "findings": 9,
+        "severities": {
+          "HIGH": 5,
+          "CRITICAL": 1,
+          "MODERATE": 3
+        },
+        "riskLevels": {
+          "CRITICAL": 6,
+          "HIGH": 2,
+          "MEDIUM": 1
+        },
+        "pairs": 36,
+        "reversedPairs": 5,
+        "tiesBroken": 2,
+        "distinctScores": 4,
+        "reproducibleScores": 9
+      },
+      "findings": [
+        {
+          "findingId": "GHSA-35jh-r3h4-6jhm:node_modules/lodash",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-r5fr-rjxr-66jc:node_modules/lodash",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-28wg-ghj8-5hjv:node_modules/nanoid",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-2v37-7h3g-55p8:node_modules/nanoid",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-xwg4-73v4-xw9w:node_modules/nanoid",
+          "severity": "HIGH",
+          "baseScore": 75,
+          "riskScore": 95,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-xvch-5gv4-984h:node_modules/minimist",
+          "severity": "CRITICAL",
+          "baseScore": 90,
+          "riskScore": 90,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "findingId": "GHSA-29mw-wpgm-hmr9:node_modules/lodash",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-xxjr-mmjv-4gpg:node_modules/lodash",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 70,
+          "riskLevel": "HIGH"
+        },
+        {
+          "findingId": "GHSA-rfgr-cjwv-66j6:node_modules/semver",
+          "severity": "MODERATE",
+          "baseScore": 50,
+          "riskScore": 50,
+          "riskLevel": "MEDIUM"
+        }
+      ],
+      "timings": {
+        "parseMs": 1,
+        "vulnerabilityMs": 1243,
+        "usageMs": 6
+      },
+      "isDeterministic": true,
+      "riskFormulaVersion": "0.1-provisional"
+    },
+    {
+      "id": "scoped-app",
+      "scannedAt": "2026-12-23T16:19:42.424Z",
+      "lockfileVersion": 3,
+      "dependencyCount": 6,
+      "directCount": 3,
+      "graph": {
+        "packages": {
+          "truePositives": 6,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "direct": {
+          "truePositives": 3,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "edges": {
+          "truePositives": 3,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "osv": {
+        "status": "success",
+        "queryCount": 6,
+        "scannedCount": 6,
+        "vulnerabilityCount": 0,
+        "uniqueVulnerabilityCount": 0,
+        "errors": []
+      },
+      "vulnerabilities": [],
+      "filesAnalyzed": 1,
+      "filesSkipped": 0,
+      "usage": {
+        "references": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "runtimeUse": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "prioritization": {
+        "findings": 0,
+        "severities": {},
+        "riskLevels": {},
+        "pairs": 0,
+        "reversedPairs": 0,
+        "tiesBroken": 0,
+        "distinctScores": 0,
+        "reproducibleScores": 0
+      },
+      "findings": [],
+      "timings": {
+        "parseMs": 1,
+        "vulnerabilityMs": 499,
+        "usageMs": 2
+      },
+      "isDeterministic": true,
+      "riskFormulaVersion": "0.1-provisional"
+    },
+    {
+      "id": "multi-version-app",
+      "scannedAt": "2026-12-23T16:19:44.174Z",
+      "lockfileVersion": 3,
+      "dependencyCount": 22,
+      "directCount": 3,
+      "graph": {
+        "packages": {
+          "truePositives": 22,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "direct": {
+          "truePositives": 3,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "edges": {
+          "truePositives": 21,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "osv": {
+        "status": "success",
+        "queryCount": 21,
+        "scannedCount": 21,
+        "vulnerabilityCount": 1,
+        "uniqueVulnerabilityCount": 1,
+        "errors": []
+      },
+      "vulnerabilities": [
+        {
+          "vulnerabilityId": "GHSA-m6fv-jmcg-4jfg",
+          "dependencyId": "node_modules/send",
+          "version": "0.17.1",
+          "severity": "LOW",
+          "severitySource": "database"
+        }
+      ],
+      "filesAnalyzed": 1,
+      "filesSkipped": 0,
+      "usage": {
+        "references": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        "runtimeUse": {
+          "truePositives": 2,
+          "falsePositives": [],
+          "falseNegatives": [],
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      },
+      "prioritization": {
+        "findings": 1,
+        "severities": {
+          "LOW": 1
+        },
+        "riskLevels": {
+          "LOW": 1
+        },
+        "pairs": 0,
+        "reversedPairs": 0,
+        "tiesBroken": 0,
+        "distinctScores": 1,
+        "reproducibleScores": 1
+      },
+      "findings": [
+        {
+          "findingId": "GHSA-m6fv-jmcg-4jfg:node_modules/send",
+          "severity": "LOW",
+          "baseScore": 25,
+          "riskScore": 25,
+          "riskLevel": "LOW"
+        }
+      ],
+      "timings": {
+        "parseMs": 1,
+        "vulnerabilityMs": 929,
+        "usageMs": 2
+      },
+      "isDeterministic": true,
+      "riskFormulaVersion": "0.1-provisional"
+    }
+  ]
+}

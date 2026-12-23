@@ -7,6 +7,24 @@ every score.
 It is a decision-support tool. It does not prove that a vulnerability is exploitable, and it does not
 change your dependencies.
 
+## What has been built
+
+- **Dependency inventory:** reads `package-lock.json` (version 2 or 3), including scoped packages, workspaces
+  and several versions of one package, and shows how each package got into the project.
+- **Vulnerability lookup:** checks exact installed versions against OSV. A lookup that fails or only partly
+  finishes is labelled that way and never shown as clean.
+- **Usage analysis:** finds imports and `require` calls in JavaScript and TypeScript, with file and line.
+- **Risk score:** ranks findings from 0 to 100 using fixed rules, and lists the points behind every score.
+- **App:** scan a folder in the browser, then explore the overview, findings, vulnerabilities, dependencies,
+  graph and scan history. It has light and dark themes and works on small screens.
+- **Command line:** prints a readable summary and can save the full JSON report.
+- **Evaluation:** test projects, usage labels, recorded results and a comparison of risk formulas.
+- **Automated checks:** unit, integration, browser and accessibility tests, run on GitHub Actions. The unit and
+  integration tests run on Linux, Windows and macOS.
+
+Still open: the risk formula is provisional, and the usage labels need an independent review. See
+[PRD status](docs/prd-status.md) for each requirement and the remaining decisions.
+
 ## Get started
 
 You need Node.js 22.12 or later (22, 24 or 26+).

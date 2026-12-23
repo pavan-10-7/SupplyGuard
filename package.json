@@ -12,6 +12,8 @@
   "scripts": {
     "scan": "node packages/cli/bin/supplyguard.js scan",
     "test": "npm test --workspaces --if-present && node --test evaluation/test/*.test.js",
-    "evaluate": "node evaluation/run.js"
+    "evaluate": "node evaluation/run.js",
+    "dashboard": "npm run dev -w @supplyguard/dashboard",
+    "build": "npm run build --workspaces --if-present"
   }
 }

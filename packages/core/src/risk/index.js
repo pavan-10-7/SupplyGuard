@@ -30,6 +30,15 @@ const FREQUENT_REFERENCE_THRESHOLD = 5;
 const MIN_SCORE = 0;
 const MAX_SCORE = 100;
 
+/** The rules as data, so interfaces can explain them without repeating the numbers. */
+export const RISK_FORMULA = {
+  version: RISK_FORMULA_VERSION,
+  baseScores: BASE_SCORES,
+  deltas: DELTAS,
+  frequentReferenceThreshold: FREQUENT_REFERENCE_THRESHOLD,
+  bands: RISK_BANDS,
+};
+
 function getBaseScore(severity) {
   return BASE_SCORES[String(severity).toUpperCase()] ?? BASE_SCORES.UNKNOWN;
 }

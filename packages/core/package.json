@@ -5,7 +5,8 @@
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./schema": "./src/schema/index.js"
+    "./schema": "./src/schema/index.js",
+    "./risk": "./src/risk/index.js"
   },
   "scripts": {
     "test": "node --test"

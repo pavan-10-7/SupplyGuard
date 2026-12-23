@@ -5,8 +5,8 @@ counts are only valid for the date below. Method and limits: [docs/evaluation.md
 
 | Setting | Value |
 | --- | --- |
-| Date (UTC) | 2026-12-23T15:45:58.958Z |
-| Commit | b40a69b494602dd569c330ddebf91d6bb120051f |
+| Date (UTC) | 2026-12-23T15:47:05.086Z |
+| Commit | 1005d7ef7ee66c8924a36a92840a869da5246d64 |
 | Node.js | v26.13.1 |
 | npm | 11.20.0 |
 | System | Darwin 27.2.0 arm64 |
@@ -66,9 +66,9 @@ it cannot see. Each score is precision / recall / F1.
 
 | Project | Parse | OSV lookup | Usage analysis | Identical findings across runs |
 | --- | --- | --- | --- | --- |
-| basic-app | 1 | 2376 | 1 | yes |
-| vulnerable-app | 0 | 2557 | 3 | yes |
-| clean-app | 1 | 401 | 2 | yes |
-| usage-app | 0 | 1235 | 4 | yes |
-| scoped-app | 1 | 423 | 2 | yes |
-| multi-version-app | 1 | 810 | 2 | yes |
+| basic-app | 1 | 2145 | 1 | yes |
+| vulnerable-app | 1 | 2295 | 5 | yes |
+| clean-app | 1 | 384 | 3 | yes |
+| usage-app | 0 | 1205 | 6 | yes |
+| scoped-app | 0 | 402 | 2 | yes |
+| multi-version-app | 1 | 1431 | 1 | yes |

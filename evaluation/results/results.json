@@ -1,7 +1,7 @@
 {
   "environment": {
-    "Date (UTC)": "2026-12-23T15:45:58.958Z",
-    "Commit": "b40a69b494602dd569c330ddebf91d6bb120051f",
+    "Date (UTC)": "2026-12-23T15:47:05.086Z",
+    "Commit": "1005d7ef7ee66c8924a36a92840a869da5246d64",
     "Node.js": "v26.13.1",
     "npm": "11.20.0",
     "System": "Darwin 27.2.0 arm64",
@@ -11,7 +11,7 @@
   "experiments": [
     {
       "id": "basic-app",
-      "scannedAt": "2026-12-23T15:45:34.184Z",
+      "scannedAt": "2026-12-23T15:46:33.322Z",
       "lockfileVersion": 3,
       "dependencyCount": 51,
       "directCount": 2,
@@ -357,7 +357,7 @@
       ],
       "timings": {
         "parseMs": 1,
-        "vulnerabilityMs": 2376,
+        "vulnerabilityMs": 2145,
         "usageMs": 1
       },
       "isDeterministic": true,
@@ -365,7 +365,7 @@
     },
     {
       "id": "vulnerable-app",
-      "scannedAt": "2026-12-23T15:45:41.305Z",
+      "scannedAt": "2026-12-23T15:46:45.859Z",
       "lockfileVersion": 3,
       "dependencyCount": 4,
       "directCount": 3,
@@ -826,16 +826,16 @@
         }
       ],
       "timings": {
-        "parseMs": 0,
-        "vulnerabilityMs": 2557,
-        "usageMs": 3
+        "parseMs": 1,
+        "vulnerabilityMs": 2295,
+        "usageMs": 5
       },
       "isDeterministic": true,
       "riskFormulaVersion": "0.1-provisional"
     },
     {
       "id": "clean-app",
-      "scannedAt": "2026-12-23T15:45:49.417Z",
+      "scannedAt": "2026-12-23T15:46:53.765Z",
       "lockfileVersion": 3,
       "dependencyCount": 3,
       "directCount": 2,
@@ -907,15 +907,15 @@
       "findings": [],
       "timings": {
         "parseMs": 1,
-        "vulnerabilityMs": 401,
-        "usageMs": 2
+        "vulnerabilityMs": 384,
+        "usageMs": 3
       },
       "isDeterministic": true,
       "riskFormulaVersion": "0.1-provisional"
     },
     {
       "id": "usage-app",
-      "scannedAt": "2026-12-23T15:45:50.930Z",
+      "scannedAt": "2026-12-23T15:46:55.173Z",
       "lockfileVersion": 3,
       "dependencyCount": 12,
       "directCount": 11,
@@ -1127,15 +1127,15 @@
       ],
       "timings": {
         "parseMs": 0,
-        "vulnerabilityMs": 1235,
-        "usageMs": 4
+        "vulnerabilityMs": 1205,
+        "usageMs": 6
       },
       "isDeterministic": true,
       "riskFormulaVersion": "0.1-provisional"
     },
     {
       "id": "scoped-app",
-      "scannedAt": "2026-12-23T15:45:54.814Z",
+      "scannedAt": "2026-12-23T15:46:59.144Z",
       "lockfileVersion": 3,
       "dependencyCount": 6,
       "directCount": 3,
@@ -1206,8 +1206,8 @@
       },
       "findings": [],
       "timings": {
-        "parseMs": 1,
-        "vulnerabilityMs": 423,
+        "parseMs": 0,
+        "vulnerabilityMs": 402,
         "usageMs": 2
       },
       "isDeterministic": true,
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "multi-version-app",
-      "scannedAt": "2026-12-23T15:45:56.273Z",
+      "scannedAt": "2026-12-23T15:47:00.571Z",
       "lockfileVersion": 3,
       "dependencyCount": 22,
       "directCount": 3,
@@ -1307,8 +1307,8 @@
       ],
       "timings": {
         "parseMs": 1,
-        "vulnerabilityMs": 810,
-        "usageMs": 2
+        "vulnerabilityMs": 1431,
+        "usageMs": 1
       },
       "isDeterministic": true,
       "riskFormulaVersion": "0.1-provisional"

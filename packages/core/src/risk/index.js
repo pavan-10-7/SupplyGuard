@@ -1,5 +1,6 @@
-
-const SEVERITY_SCORES = {
+// Provisional engineering heuristics (PRD FR-05), not CVSS scores or
+// probabilities of exploitation. Rules are documented in docs/contract.md.
+const BASE_SCORES = {
   CRITICAL: 90,
   HIGH: 75,
   MODERATE: 50,
@@ -8,65 +9,128 @@ const SEVERITY_SCORES = {
   UNKNOWN: 35,
 };
 
-function getBaseScore(vulnerability) {
-  const severity = String(vulnerability.severity ?? "UNKNOWN").toUpperCase();
+const RISK_BANDS = [
+  { min: 85, level: "CRITICAL" },
+  { min: 65, level: "HIGH" },
+  { min: 40, level: "MEDIUM" },
+  { min: 0, level: "LOW" },
+];
 
-  return SEVERITY_SCORES[severity] ?? SEVERITY_SCORES.UNKNOWN;
-}
+const DELTAS = {
+  direct: 10,
+  transitive: -5,
+  used: 10,
+  unusedDirect: -10,
+  frequentReferences: 5,
+};
 
-function clamp(value, min = 0, max = 100) {
-  return Math.max(min, Math.min(max, value));
+const FREQUENT_REFERENCE_THRESHOLD = 5;
+const MIN_SCORE = 0;
+const MAX_SCORE = 100;
+
+function getBaseScore(severity) {
+  return BASE_SCORES[String(severity).toUpperCase()] ?? BASE_SCORES.UNKNOWN;
 }
 
 function getRiskLevel(score) {
-  if (score >= 85) return "CRITICAL";
-  if (score >= 65) return "HIGH";
-  if (score >= 40) return "MEDIUM";
-  return "LOW";
+  return RISK_BANDS.find(({ min }) => score >= min).level;
 }
 
-function getDependencyUsage(dependencyId, usage) {
-  if (!Array.isArray(usage)) return null;
+function isDirect(dependency) {
+  return Boolean(dependency.isDirect || dependency.direct);
+}
 
-  return usage.find(
-    (item) => item.dependencyId === dependencyId
-  ) ?? null;
+function getDirectnessFactor(direct) {
+  return direct
+    ? { factor: "direct", delta: DELTAS.direct, reason: "Direct dependency" }
+    : { factor: "transitive", delta: DELTAS.transitive, reason: "Transitive dependency" };
+}
+
+function getUsageFactors(direct, usage) {
+  const usageCount = usage?.usageCount ?? 0;
+
+  if (usage?.status === "used" || usageCount > 0) {
+    const used = {
+      factor: "used",
+      delta: DELTAS.used,
+      reason: "Static source reference detected",
+    };
+    if (usageCount <= FREQUENT_REFERENCE_THRESHOLD) return [used];
+
+    return [
+      used,
+      {
+        factor: "frequent-references",
+        delta: DELTAS.frequentReferences,
+        reason: `More than ${FREQUENT_REFERENCE_THRESHOLD} static source references detected`,
+      },
+    ];
+  }
+
+  if (direct && usage?.status === "unused") {
+    return [
+      {
+        factor: "unused",
+        delta: DELTAS.unusedDirect,
+        reason: "Direct dependency with no detected source reference (not proof of non-use)",
+      },
+    ];
+  }
+
+  return [
+    {
+      factor: "usage-unknown",
+      delta: 0,
+      reason: "Source usage could not be established",
+    },
+  ];
 }
 
 function calculateContextualRisk(vulnerability, dependency, usage) {
-  let score = getBaseScore(vulnerability);
+  const direct = isDirect(dependency);
+  const baseScore = getBaseScore(vulnerability.severity);
+  const factors = [getDirectnessFactor(direct), ...getUsageFactors(direct, usage)];
 
-  const reasons = [];
+  const unclamped = factors.reduce((total, { delta }) => total + delta, baseScore);
+  const score = Math.max(MIN_SCORE, Math.min(MAX_SCORE, unclamped));
 
-  if (dependency.isDirect || dependency.direct) {
-    score += 10;
-    reasons.push("Direct dependency increases exposure");
-  } else {
-    score -= 5;
-    reasons.push("Transitive dependency");
-  }
+  const rationale =
+    score === unclamped
+      ? factors
+      : [
+          ...factors,
+          {
+            factor: "clamp",
+            delta: score - unclamped,
+            reason: `Score limited to ${MIN_SCORE}-${MAX_SCORE}`,
+          },
+        ];
 
-  if (usage?.status === "used" || (usage?.usageCount ?? 0) > 0) {
-    score += 10;
-    reasons.push("Dependency is actively used in source code");
-  } else if (usage?.status === "unused") {
-    score -= 10;
-    reasons.push("Direct dependency has no detected source usage");
-  } else {
-    reasons.push("Source usage could not be established");
-  }
+  return { baseScore, score, level: getRiskLevel(score), rationale };
+}
 
-  if (usage?.usageCount > 5) {
-    score += 5;
-    reasons.push("Dependency has frequent source references");
-  }
-
-  score = clamp(score);
+function createFinding(vulnerability, dependency, usage) {
+  const risk = calculateContextualRisk(vulnerability, dependency, usage);
 
   return {
-    score,
-    level: getRiskLevel(score),
-    reasons,
+    findingId: `${vulnerability.id}:${dependency.id}`,
+    vulnerabilityId: vulnerability.id,
+    dependencyId: dependency.id,
+    packageName: dependency.name,
+    installedVersion: dependency.version,
+    title: vulnerability.summary || `Vulnerability detected in ${dependency.name}`,
+    severity: vulnerability.severity ?? "UNKNOWN",
+    baseScore: risk.baseScore,
+    riskScore: risk.score,
+    riskLevel: risk.level,
+    rationale: risk.rationale,
+    evidence: {
+      directDependency: isDirect(dependency),
+      usageStatus: usage?.status ?? "unknown",
+      usageCount: usage?.usageCount ?? 0,
+      aliases: vulnerability.aliases ?? [],
+      references: vulnerability.references ?? [],
+    },
   };
 }
 
@@ -75,65 +139,26 @@ export function scoreFindings({
   vulnerabilities = [],
   usage = [],
 }) {
-  const dependencyMap = new Map(
-    dependencies.map((dependency) => [
-      dependency.id,
-      dependency,
-    ])
-  );
+  const dependencyById = new Map(dependencies.map((item) => [item.id, item]));
+  const usageByDependencyId = new Map((usage ?? []).map((item) => [item.dependencyId, item]));
 
-  const findings = [];
-
-  for (const vulnerability of vulnerabilities) {
-    const dependency = dependencyMap.get(
-      vulnerability.dependencyId
+  const findings = vulnerabilities
+    .filter(({ dependencyId }) => dependencyById.has(dependencyId))
+    .map((vulnerability) =>
+      createFinding(
+        vulnerability,
+        dependencyById.get(vulnerability.dependencyId),
+        usageByDependencyId.get(vulnerability.dependencyId)
+      )
     );
 
-    if (!dependency) continue;
+  // The first record wins when OSV data repeats a vulnerability for a dependency.
+  const seenIds = new Set();
+  const uniqueFindings = findings.filter(({ findingId }) => {
+    if (seenIds.has(findingId)) return false;
+    seenIds.add(findingId);
+    return true;
+  });
 
-    const dependencyUsage = getDependencyUsage(
-      dependency.id,
-      usage
-    );
-
-    const risk = calculateContextualRisk(
-      vulnerability,
-      dependency,
-      dependencyUsage
-    );
-
-    findings.push({
-      findingId: `${vulnerability.id}:${dependency.id}`,
-      vulnerabilityId: vulnerability.id,
-      dependencyId: dependency.id,
-
-      packageName: dependency.name,
-      installedVersion: dependency.version,
-
-      title:
-        vulnerability.summary ||
-        `Vulnerability detected in ${dependency.name}`,
-
-      severity: vulnerability.severity ?? "UNKNOWN",
-
-      riskScore: risk.score,
-      riskLevel: risk.level,
-
-      rationale: risk.reasons,
-
-      evidence: {
-        directDependency: Boolean(
-          dependency.isDirect || dependency.direct
-        ),
-        usageStatus: dependencyUsage?.status ?? "unknown",
-        usageCount: dependencyUsage?.usageCount ?? 0,
-        aliases: vulnerability.aliases ?? [],
-        references: vulnerability.references ?? [],
-      },
-    });
-  }
-
-  return findings.sort(
-    (a, b) => b.riskScore - a.riskScore
-  );
+  return uniqueFindings.sort((a, b) => b.riskScore - a.riskScore);
 }

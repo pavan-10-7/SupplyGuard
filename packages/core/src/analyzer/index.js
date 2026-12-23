@@ -1,13 +1,20 @@
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { join, posix } from "node:path";
 import { resolvePackagePath } from "../parser/resolve.js";
 import { findSourceFiles } from "./files.js";
 import { findPackageReferences } from "./references.js";
 
+// Larger files are almost always generated, and parsing them can exhaust memory.
+const MAX_SOURCE_BYTES = 1_000_000;
+
 async function analyzeFile(projectPath, file) {
+  const path = join(projectPath, file);
   let source;
   try {
-    source = await readFile(join(projectPath, file), "utf8");
+    if ((await stat(path)).size > MAX_SOURCE_BYTES) {
+      return { file, warning: { file, message: "Skipped because it is larger than 1 MB" } };
+    }
+    source = await readFile(path, "utf8");
   } catch (error) {
     // The system's own message contains the absolute path, so only its code is reported.
     return { file, warning: { file, message: `Cannot be read (${error.code})` } };

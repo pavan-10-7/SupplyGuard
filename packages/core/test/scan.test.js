@@ -86,6 +86,8 @@ test("validateReport rejects items that would break a consumer", async (t) => {
   });
 
   const broken = [
+    change("vulnerabilities", { fixedVersions: "1.0.0" }),
+    change("vulnerabilities", { details: {} }),
     change("dependencies", { paths: [["ghost"]] }),
     change("dependencies", { dependsOn: ["ghost"] }),
     change("dependencies", { paths: [null] }),

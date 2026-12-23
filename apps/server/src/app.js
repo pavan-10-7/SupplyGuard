@@ -1,9 +1,11 @@
+import { realpath } from "node:fs/promises";
 import { homedir } from "node:os";
 import { isAbsolute } from "node:path";
 import express from "express";
-import { scan as scanProject, ScanError } from "@supplyguard/core";
+import { ScanError } from "@supplyguard/core";
 import { listFolder } from "./folders.js";
 import { allowOnlyLocalPages, setSecurityHeaders } from "./guard.js";
+import { runScan } from "./run-scan.js";
 
 const FOLDER_ERRORS = {
   ENOENT: [404, "Folder not found"],
@@ -25,10 +27,12 @@ function createApi({ store, scan, logError }) {
   });
 
   api.post("/scans", async (request, response) => {
-    const path = request.body?.path;
-    if (typeof path !== "string" || !isAbsolute(path)) {
+    const givenPath = request.body?.path;
+    if (typeof givenPath !== "string" || !isAbsolute(givenPath)) {
       return fail(response, 400, "Enter the full path to a project folder");
     }
+    // Different spellings of a folder must share one history. The scan explains paths that don't exist.
+    const path = await realpath(givenPath).catch(() => givenPath);
 
     let report;
     try {
@@ -74,7 +78,7 @@ function createApi({ store, scan, logError }) {
 }
 
 /** Builds the HTTP app. `staticDirectory` holds the built dashboard, if there is one. */
-export function createApp({ store, scan = scanProject, staticDirectory, logError = console.error }) {
+export function createApp({ store, scan = runScan, staticDirectory, logError = console.error }) {
   const app = express();
   app.disable("x-powered-by");
   app.use(setSecurityHeaders);

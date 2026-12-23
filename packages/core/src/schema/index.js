@@ -55,6 +55,8 @@ const ITEM_SHAPES = {
     version: isOptionalText,
     severity: isText,
     summary: isOptionalText,
+    details: isOptionalText,
+    fixedVersions: (value) => value === undefined || listOf(isText)(value),
     aliases: listOf(isText),
     references: listOf(shape({ url: isText })),
   }),

@@ -60,6 +60,15 @@ test("scans a project, saves it, and reads it back unchanged", async (t) => {
   assert.deepEqual(listed.findingIds, ["GHSA-1:node_modules/lodash"]);
 });
 
+test("uses one history for different spellings of a folder", async (t) => {
+  const { request, post } = await startServer(t);
+  await post({ path: fixture });
+  await post({ path: `${fixture}/../usage-app/` });
+
+  const paths = (await request("/api/scans")).body.data.map(({ projectPath }) => projectPath);
+  assert.equal(new Set(paths).size, 1);
+});
+
 test("lists newest first and deletes scans", async (t) => {
   const { request, post } = await startServer(t);
   const first = (await post({ path: fixture })).body.data.meta;
@@ -156,7 +165,9 @@ test("refuses other websites and rebound host names", async (t) => {
   assert.equal((await request("/api/scans", { headers: { "sec-fetch-site": "cross-site" } })).status, 403);
   assert.equal(await getWithHost("evil.example"), 403);
   assert.equal(await getWithHost(`localhost:${port}`), 200);
-  assert.equal((await post({ path: fixture }, { origin: "http://localhost:5173" })).status, 201);
+  assert.equal((await request("/api/scans", { headers: { "sec-fetch-site": "same-site" } })).status, 403);
+  assert.equal((await post({ path: fixture }, { origin: "http://localhost:5173" })).status, 403);
+  assert.equal((await post({ path: fixture }, { origin: `http://127.0.0.1:${port}` })).status, 201);
 });
 
 test("sets security headers", async (t) => {

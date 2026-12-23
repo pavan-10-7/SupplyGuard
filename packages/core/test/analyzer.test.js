@@ -182,3 +182,11 @@ test("does not leak the absolute path of an unreadable file", { skip: process.ge
 
   assert.deepEqual(scan.warnings, [{ file: "x.js", message: "Cannot be read (EACCES)" }]);
 });
+
+test("skips very large files with a warning", async (t) => {
+  const { usage, scan } = await analyzeSource(t, `import "a";${" ".repeat(1_000_000)}`);
+
+  assert.equal(scan.status, "failed");
+  assert.match(scan.warnings[0].message, /larger than 1 MB/);
+  assert.equal(usage[0].status, "unknown");
+});

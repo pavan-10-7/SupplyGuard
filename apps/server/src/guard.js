@@ -10,14 +10,15 @@ function getHostName(value) {
 
 /**
  * The API can read local folders, so only pages served from this computer may use it.
- * Checking Host stops DNS rebinding, and checking Origin stops other websites.
+ * Checking Host stops DNS rebinding. Requiring the same origin stops other websites,
+ * including other projects running on this computer.
  */
 export function allowOnlyLocalPages(request, response, next) {
-  const { host, origin } = request.headers;
+  const { host, origin, "sec-fetch-site": site } = request.headers;
   const isLocal =
     LOCAL_HOSTS.has(getHostName(`http://${host}`)) &&
-    (origin === undefined || LOCAL_HOSTS.has(getHostName(origin))) &&
-    request.headers["sec-fetch-site"] !== "cross-site";
+    (origin === undefined || origin === `http://${host}`) &&
+    (site === undefined || site === "same-origin" || site === "none");
 
   if (isLocal) return next();
   return response.status(403).json({ success: false, data: null, error: "Only local pages can use this API" });

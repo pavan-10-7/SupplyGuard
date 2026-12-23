@@ -39,41 +39,41 @@ export const RISK_FORMULA = {
   bands: RISK_BANDS,
 };
 
-function getBaseScore(severity) {
-  return BASE_SCORES[String(severity).toUpperCase()] ?? BASE_SCORES.UNKNOWN;
+function getBaseScore(severity, { baseScores }) {
+  return baseScores[String(severity).toUpperCase()] ?? baseScores.UNKNOWN;
 }
 
-function getRiskLevel(score) {
-  return RISK_BANDS.find(({ min }) => score >= min).level;
+function getRiskLevel(score, { bands }) {
+  return bands.find(({ min }) => score >= min).level;
 }
 
 function isDirect(dependency) {
   return Boolean(dependency.isDirect || dependency.direct);
 }
 
-function getDirectnessFactor(direct) {
+function getDirectnessFactor(direct, { deltas }) {
   return direct
-    ? { factor: "direct", delta: DELTAS.direct, reason: "Direct dependency" }
-    : { factor: "transitive", delta: DELTAS.transitive, reason: "Transitive dependency" };
+    ? { factor: "direct", delta: deltas.direct, reason: "Direct dependency" }
+    : { factor: "transitive", delta: deltas.transitive, reason: "Transitive dependency" };
 }
 
-function getUsageFactors(direct, usage) {
+function getUsageFactors(direct, usage, { deltas, frequentReferenceThreshold }) {
   const usageCount = usage?.usageCount ?? 0;
 
   if (usage?.status === "used" || usageCount > 0) {
     const used = {
       factor: "used",
-      delta: DELTAS.used,
+      delta: deltas.used,
       reason: "Static source reference detected",
     };
-    if (usageCount <= FREQUENT_REFERENCE_THRESHOLD) return [used];
+    if (usageCount <= frequentReferenceThreshold) return [used];
 
     return [
       used,
       {
         factor: "frequent-references",
-        delta: DELTAS.frequentReferences,
-        reason: `More than ${FREQUENT_REFERENCE_THRESHOLD} static source references detected`,
+        delta: deltas.frequentReferences,
+        reason: `More than ${frequentReferenceThreshold} static source references detected`,
       },
     ];
   }
@@ -82,7 +82,7 @@ function getUsageFactors(direct, usage) {
     return [
       {
         factor: "unused",
-        delta: DELTAS.unusedDirect,
+        delta: deltas.unusedDirect,
         reason: "Direct dependency with no detected source reference (not proof of non-use)",
       },
     ];
@@ -97,10 +97,10 @@ function getUsageFactors(direct, usage) {
   ];
 }
 
-function calculateContextualRisk(vulnerability, dependency, usage) {
+function calculateContextualRisk(vulnerability, dependency, usage, formula) {
   const direct = isDirect(dependency);
-  const baseScore = getBaseScore(vulnerability.severity);
-  const factors = [getDirectnessFactor(direct), ...getUsageFactors(direct, usage)];
+  const baseScore = getBaseScore(vulnerability.severity, formula);
+  const factors = [getDirectnessFactor(direct, formula), ...getUsageFactors(direct, usage, formula)];
 
   const unclamped = factors.reduce((total, { delta }) => total + delta, baseScore);
   const score = Math.max(MIN_SCORE, Math.min(MAX_SCORE, unclamped));
@@ -117,11 +117,11 @@ function calculateContextualRisk(vulnerability, dependency, usage) {
           },
         ];
 
-  return { baseScore, score, level: getRiskLevel(score), rationale };
+  return { baseScore, score, level: getRiskLevel(score, formula), rationale };
 }
 
-function createFinding(vulnerability, dependency, usage) {
-  const risk = calculateContextualRisk(vulnerability, dependency, usage);
+function createFinding(vulnerability, dependency, usage, formula) {
+  const risk = calculateContextualRisk(vulnerability, dependency, usage, formula);
 
   return {
     findingId: `${vulnerability.id}:${dependency.id}`,
@@ -145,11 +145,8 @@ function createFinding(vulnerability, dependency, usage) {
   };
 }
 
-export function scoreFindings({
-  dependencies = [],
-  vulnerabilities = [],
-  usage = [],
-}) {
+/** Scores and orders findings. `formula` is replaceable so the evaluation can compare rule sets. */
+export function scoreFindings({ dependencies = [], vulnerabilities = [], usage = [] }, formula = RISK_FORMULA) {
   const dependencyById = new Map(dependencies.map((item) => [item.id, item]));
   const usageByDependencyId = new Map((usage ?? []).map((item) => [item.dependencyId, item]));
 
@@ -159,7 +156,8 @@ export function scoreFindings({
       createFinding(
         vulnerability,
         dependencyById.get(vulnerability.dependencyId),
-        usageByDependencyId.get(vulnerability.dependencyId)
+        usageByDependencyId.get(vulnerability.dependencyId),
+        formula
       )
     );
 

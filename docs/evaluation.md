@@ -23,6 +23,27 @@ recorded commit hash matches the code that was measured.
 | `multi-version-app` | Several installed copies of one package |
 | `malformed-lockfile` | Controlled failure, covered by tests |
 
+## Choosing the final risk formula
+
+`npm run evaluate:formula` scores the same findings with several rule sets and writes
+[`FORMULAS.md`](../evaluation/results/FORMULAS.md). On the fixtures, OSV rates 2 of 57 findings critical:
+
+| Formula | Labelled critical | Pairs ordered against severity | Pairs ordered differently from current |
+| --- | --- | --- | --- |
+| Current | 20 (35%) | 5 | 0 |
+| A: lower base scores | 1 (2%) | 5 | 12 |
+| B: lower base, stronger context | 1 (2%) | 35 | 35 |
+| C: severity only | 2 (4%) | 0 | 45 |
+
+**Recommendation: A.** The current formula puts a third of the findings in the top level, because a high
+severity finding in a direct, referenced package reaches 95. A keeps the same context points and most
+of the current order, but uses the top level sparingly. B reorders many more findings against their severity, which
+is hard to justify without evidence about real-world risk.
+
+This is a choice about usefulness, not a measurement of accuracy. The team decides. To adopt a formula,
+change the values and version in `packages/core/src/risk/index.js`, update `methodology.md` and rerun both
+evaluations. Do this before collecting final results, not after seeing them.
+
 ## Before using these results in the paper
 
 - [ ] Review and freeze the risk formula, then rerun.

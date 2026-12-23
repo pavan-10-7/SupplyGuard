@@ -7,17 +7,26 @@ every score.
 It is a decision-support tool. It does not prove that a vulnerability is exploitable, and it does not
 change your dependencies.
 
-## Setup
+## Get started
 
-The scanner requires Node.js 20 or later. The dashboard requires Node.js 22.12 or later (22, 24 or 26+).
+You need Node.js 22.12 or later (22, 24 or 26+).
 
 ```bash
 npm ci
+npm start
 ```
 
-## Scan a project
+Open http://localhost:4600, choose **New scan** and pick a folder that has a `package.json` and a
+`package-lock.json` (version 2 or 3). To try it without your own project, scan `fixtures/usage-app`.
 
-The project needs a `package.json` and a `package-lock.json` (version 2 or 3).
+- Scans are saved in `~/.supplyguard/scans` and can be deleted from the History tab. Set
+  `SUPPLYGUARD_DATA_DIR` to use another folder, and `PORT` to use another port.
+- The server only accepts connections from your own computer.
+- Your source code is never uploaded. Only package names and versions are sent to [OSV](https://osv.dev).
+
+## Command line
+
+The command line needs Node.js 20 or later and does not save history.
 
 ```bash
 npm run scan -- fixtures/usage-app                     # readable summary
@@ -25,21 +34,22 @@ npm run scan -- fixtures/usage-app --out report.json   # also save the full repo
 npm run scan -- --help
 ```
 
-## View a report
+A saved report can be opened in the app with **Open report file**. See
+[`docs/sample-report.json`](docs/sample-report.json) for an example.
+
+## Development
 
 ```bash
-npm run dashboard   # then open the printed address and choose a report file
+npm run server      # API on port 4600
+npm run dashboard   # in a second terminal: dashboard with live reload
 ```
 
-To load a report automatically, save it as `apps/dashboard/public/report.json` (ignored by Git).
-Reports are read in your browser and are not uploaded.
-
-## Test and evaluate
-
 ```bash
-npm test
-npm run build      # production build of the dashboard
-npm run evaluate   # queries the live OSV service
+npm test                   # unit and integration tests
+npm run test:e2e           # browser tests; first run: npx playwright install chromium
+npm run build              # production build of the dashboard
+npm run evaluate           # queries the live OSV service
+npm run evaluate:formula   # compares candidate risk formulas
 ```
 
 ## Documentation
@@ -47,6 +57,7 @@ npm run evaluate   # queries the live OSV service
 - [Report contract](docs/contract.md)
 - [Methodology, risk formula and limits](docs/methodology.md)
 - [Evaluation](docs/evaluation.md)
+- [PRD status](docs/prd-status.md)
 
 ## Layout
 
@@ -54,6 +65,8 @@ npm run evaluate   # queries the live OSV service
 | --- | --- |
 | `packages/core` | Lockfile parser, OSV scanner, usage analyzer, risk engine, report |
 | `packages/cli` | Command-line interface |
-| `apps/dashboard` | React dashboard for report files |
+| `apps/server` | Local API, scan history and folder browsing |
+| `apps/dashboard` | React dashboard |
 | `fixtures` | Projects used by tests and the evaluation |
-| `evaluation` | Ground truth, runner and results |
+| `evaluation` | Ground truth, runners and results |
+| `e2e` | Browser tests |
